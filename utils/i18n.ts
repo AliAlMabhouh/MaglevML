@@ -1574,11 +1574,6 @@ const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
 
 
 
-  'open folder': 'open', 'share which file?': 'share', 'share': 'share', 'details': 'about',
-  'change link…': 'edit', 'change link...': 'edit', 'pick a folder': 'open',
-  'pick a folder again': 'retry', 'move to…': 'edit', 'move to...': 'edit',
-  'delete': 'delete', 'remove': 'remove', 'copy link': 'copy',
-  'copy magnet link': 'copy', 'retry': 'retry', 'try again': 'retry',
 
 
 
