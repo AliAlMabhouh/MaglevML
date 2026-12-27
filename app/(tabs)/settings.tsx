@@ -4,6 +4,8 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { maglevEngine } from 'maglev-engine';
 import { useSettings } from '../../context/SettingsContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { getLanguageOption } from '../../utils/i18n';
 import { useEngineActions, useEngineState } from '../../context/EngineContext';
 import { Banner, EDGES_NO_BOTTOM, ListRow, Screen, SectionHeader } from '../../components/ui';
 import { BottomFade, MoreBelowPill } from '../../components/settings/MoreBelow';
@@ -59,10 +61,11 @@ const SettingsRow = React.memo(function SettingsRow({ icon, title, value, route 
 
 /** Stats row: opens the Stats screen, which lives outside /settings. The year card is shared from Stats itself. */
 function StatsRow() {
+  const { t } = useLanguage();
   const keep = useStatsPrefs().keepStats;
   const router = useRouter();
   const onPress = useCallback(() => router.push('/stats' as never), [router]);
-  return <ListRow icon="grid" title="Stats" value={keep ? 'Your downloads, by day' : 'Off'} onPress={onPress} />;
+  return <ListRow icon="grid" title={t('stats')} value={keep ? 'Your downloads, by day' : t('off')} onPress={onPress} />;
 }
 
 /** Debrid row: what Kotlin saved about the accounts, read again each time Settings comes into view. It makes no call to a service. */
@@ -172,6 +175,7 @@ function NeedsAttention() {
 const APP_VERSION = Constants.expoConfig?.version ?? '';
 
 export default function SettingsIndex() {
+  const { t, language } = useLanguage();
   const { settings } = useSettings();
   const { permissionStatus } = useEngineState();
   const [searchPrefs] = useSearchPrefs();
@@ -236,38 +240,39 @@ export default function SettingsIndex() {
   const alerts = permissionStatus?.notifications === 'granted' ? 'On' : 'Off';
 
   const generalRows: RowSpec[] = [
-    { icon: 'interface', title: 'Appearance', value: interfaceValue, route: 'interface' },
-    { icon: 'assistant', title: 'Assistant', value: assistant.enabled ? 'Experimental · On' : 'Experimental · Off', route: 'assistant' },
-    { icon: 'browser', title: 'Browser', value: browserPrefs.adBlock ? 'Ad blocking on' : 'Ad blocking off', route: 'browser' },
-    { icon: 'bell', title: 'Notifications', value: alerts, route: 'notifications' },
-    { icon: 'upload', title: 'Backup and restore', value: 'Settings and downloads', route: 'backup' },
+    { icon: 'interface', title: t('appearance'), value: interfaceValue, route: 'interface' },
+    { icon: 'interface', title: t('language'), value: getLanguageOption(language).nativeName, route: 'language' },
+    { icon: 'assistant', title: t('assistant'), value: assistant.enabled ? 'Experimental · On' : 'Experimental · Off', route: 'assistant' },
+    { icon: 'browser', title: t('browser'), value: browserPrefs.adBlock ? 'Ad blocking on' : 'Ad blocking off', route: 'browser' },
+    { icon: 'bell', title: t('notifications'), value: alerts, route: 'notifications' },
+    { icon: 'upload', title: t('backupRestore'), value: 'Settings and downloads', route: 'backup' },
   ];
   const findRows: RowSpec[] = [
-    { icon: 'search', title: 'Search sources', value: providers, route: 'search-providers' },
-    { icon: 'feeds', title: 'Auto-download', value: auto, route: 'feeds' },
-    { icon: 'subtitles', title: 'Subtitles', value: subtitles.enabled ? 'On' : 'Off', route: 'subtitles' },
+    { icon: 'search', title: t('searchSources'), value: providers, route: 'search-providers' },
+    { icon: 'feeds', title: t('autoDownload'), value: auto, route: 'feeds' },
+    { icon: 'subtitles', title: t('subtitles'), value: subtitles.enabled ? t('on') : t('off'), route: 'subtitles' },
   ];
-  const downloadsRow: RowSpec = { icon: 'arrow-down', title: 'Adding and finishing', value: downloadsValue, route: 'downloads' };
-  const speedRow: RowSpec = { icon: 'bandwidth', title: 'Speed and sharing', value: `${limits} · ${queue}`, route: 'speed' };
+  const downloadsRow: RowSpec = { icon: 'arrow-down', title: t('addingFinishing'), value: downloadsValue, route: 'downloads' };
+  const speedRow: RowSpec = { icon: 'bandwidth', title: t('speedSharing'), value: `${limits} · ${queue}`, route: 'speed' };
   const videoSitesRow: RowSpec = {
     icon: 'file-video',
-    title: 'Video sites',
+    title: t('videoSites'),
     value:
       browserPrefs.videoType === 'audio'
         ? `Audio · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
         : `Video · ${browserPrefs.streamQuality === 'ask' ? 'Ask for quality' : `${browserPrefs.streamQuality}p`}`,
     route: 'video-sites',
   };
-  const scheduleRow: RowSpec = { icon: 'schedule', title: 'Scheduling', value: scheduling, route: 'scheduling' };
+  const scheduleRow: RowSpec = { icon: 'schedule', title: t('scheduling'), value: scheduling, route: 'scheduling' };
   const watchRow: RowSpec = { icon: 'alarm', title: watchCopy.rowTitle, value: watchCopy.rowValue(watches.length), route: 'watch' };
   const networkRows: RowSpec[] = [
-    { icon: 'network', title: 'Network', value: network, route: 'network' },
-    { icon: 'power', title: 'Power', value: power, route: 'power' },
+    { icon: 'network', title: t('network'), value: network, route: 'network' },
+    { icon: 'power', title: t('power'), value: power, route: 'power' },
   ];
   const tipsRow: RowSpec = { icon: 'card-text', title: tipsCopy.title, value: tipsCopy.rowValue, route: 'tips' };
   const appRows: RowSpec[] = [
-    { icon: 'about', title: 'About', value: APP_VERSION, route: 'about' },
-    { icon: 'download', title: 'Updates', value: updatePrefs.updateAutoCheck ? 'Checks daily' : 'Manual', route: 'updates' },
+    { icon: 'about', title: t('about'), value: APP_VERSION, route: 'about' },
+    { icon: 'download', title: t('updates'), value: updatePrefs.updateAutoCheck ? 'Checks daily' : 'Manual', route: 'updates' },
   ];
 
   // "More below": a fade over the bottom edge until the end is near, and a pill that stays until the end has been reached once (or it is tapped).
@@ -302,7 +307,7 @@ export default function SettingsIndex() {
   }, [dismissHint]);
 
   return (
-    <Screen title="SETTINGS" edges={EDGES_NO_BOTTOM} contentStyle={styles.body}>
+    <Screen title={t('settings').toUpperCase()} edges={EDGES_NO_BOTTOM} contentStyle={styles.body}>
       <ScrollView
         ref={scrollRef}
         style={styles.body}
@@ -327,7 +332,7 @@ export default function SettingsIndex() {
           <>
             <NeedsAttention />
             <View style={styles.section}>
-              <SectionHeader title="App" />
+              <SectionHeader title={t('app')} />
               <Card>
                 {appRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -337,7 +342,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="General" />
+              <SectionHeader title={t('general')} />
               <Card>
                 {generalRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -345,7 +350,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Finding things" />
+              <SectionHeader title={t('findingThings')} />
               <Card>
                 {findRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -353,7 +358,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Transfers" />
+              <SectionHeader title={t('transfers')} />
               <Card>
                 <SettingsRow {...downloadsRow} />
                 <SettingsRow {...videoSitesRow} />
@@ -365,7 +370,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Network and power" />
+              <SectionHeader title={t('networkPower')} />
               <Card>
                 {networkRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
