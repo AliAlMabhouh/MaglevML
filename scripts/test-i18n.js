@@ -42,6 +42,15 @@ for (const file of [
 for (const file of ['app/(tabs)/search.tsx', 'app/(tabs)/feeds.tsx', 'app/(tabs)/index.tsx']) {
   if (!read(file).includes('LocalizedText as Text')) throw new Error('Localized text wrapper is missing: ' + file);
 }
+const workflowKeys = ['queueAdd', 'queueNotStarted', 'queueStartAll', 'feedsNoneTitle', 'feedsNoneBody', 'feedsNothingNewTitle', 'feedsNothingNewBody', 'newFeedSubtitle', 'feedAlreadyFollowed', 'feedInvalidUrl'];
+const workflowCatalog = i18n.slice(i18n.indexOf('const workflowMessages:'));
+for (const code of expected.filter((code) => code !== 'en')) {
+  const start = workflowCatalog.indexOf('  ' + code + ': {');
+  const end = workflowCatalog.indexOf('\n  },', start);
+  if (start < 0 || end < 0) throw new Error('Missing workflow translations for ' + code);
+  const localeBlock = workflowCatalog.slice(start, end);
+  for (const key of workflowKeys) if (!localeBlock.includes(key + ':')) throw new Error('Missing ' + key + ' translation for ' + code);
+}
 const featureKeys = ['notificationDownloadsTitle', 'notificationSummaryTitle', 'notificationSummaryBody', 'notificationEachTitle', 'notificationEachBody', 'notificationBigTitle', 'notificationBigBody', 'notificationFinishedAlerts', 'notificationFinishedAlertsBody', 'notificationLiveProgress', 'notificationLiveProgressBody', 'notificationPreviewLabel', 'notificationPauseAll', 'notificationStopMaglev', 'connectionRunning', 'connectionCopy', 'connectionAgain', 'connectionBack', 'connectionCopied', 'connectionCopyFailed', 'connectionFailurePrefix'];
 for (const key of featureKeys) {
   if (!i18n.includes(key)) throw new Error('Missing feature translation key: ' + key);
