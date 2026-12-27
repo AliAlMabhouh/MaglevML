@@ -1,6 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, radius, spacing, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { PressableScale } from './PressableScale';
@@ -61,6 +63,11 @@ function ListRowBody({
   pressableRef,
 }: ListRowProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  title = translateText(language, title);
+  subtitle = subtitle ? translateText(language, subtitle) : subtitle;
+  value = value ? translateText(language, value) : value;
+  accessibilityLabel = accessibilityLabel ? translateText(language, accessibilityLabel) : accessibilityLabel;
   const { fontScale } = useWindowDimensions();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   // A trailing value (a time, a folder, a summary) is squeezed into 45% of the row. When it would lose its end, it
