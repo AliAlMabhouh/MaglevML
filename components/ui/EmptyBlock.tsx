@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, motion, radius, spacing, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { animateTo, useReduceMotion } from '../motion';
@@ -34,6 +36,9 @@ const RISE = 6;
  */
 export function EmptyBlock({ icon, title, body, primary, secondary, error, testID }: EmptyBlockProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  title = translateText(language, title);
+  body = body ? translateText(language, body) : body;
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const reduce = useReduceMotion();
   const enter = useRef(new Animated.Value(0)).current;
