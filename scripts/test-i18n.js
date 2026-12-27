@@ -29,6 +29,12 @@ for (const file of [
   'components/ui/SectionHeader.tsx', 'components/ui/Chip.tsx', 'components/ui/EmptyBlock.tsx',
   'components/ui/Sheet.tsx', 'components/ui/Banner.tsx', 'components/ui/TextField.tsx',
   'components/ui/SegmentedControl.tsx', 'components/ui/IconButton.tsx',
+  'components/detail/DoneActions.tsx', 'components/detail/ExistingFilesSheet.tsx',
+  'components/detail/PrioritySheet.tsx', 'components/detail/WhyStuck.tsx',
+  'components/detail/TrackerSheets.tsx', 'components/files/FilesBar.tsx',
+  'components/feeds/RuleEditorSheet.tsx', 'components/search/CloudflareSolverSheet.tsx',
+  'components/assistant/CapabilitiesSheet.tsx', 'components/assistant/JargonSheet.tsx',
+  'components/assistant/Questionnaire.tsx', 'components/browser/ConnectionTestPanel.tsx',
 ]) {
   if (!read(file).includes('translateText')) throw new Error('Shared UI is not localized: ' + file);
 }
