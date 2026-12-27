@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../components/LocalizedText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, SectionList, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, SectionList, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../context/ThemeContext';
 import { useEngineActions } from '../context/EngineContext';
