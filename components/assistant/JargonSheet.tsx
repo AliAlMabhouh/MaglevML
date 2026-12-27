@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../LocalizedText';
 import React, { useMemo, useRef } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { explain, type TokenKey } from '../../utils/assistant/glossary';
