@@ -25,10 +25,11 @@ if (!provider.includes('I18nManager.allowRTL(true)') || !provider.includes('I18n
 }
 if (!manifest.includes('"supportsRTL": true')) throw new Error('Android supportsRTL must be enabled');
 for (const file of [
-  'components/ui/Button.tsx', 'components/ui/Screen.tsx', 'components/ui/ListRow.tsx',
+  'components/LocalizedText.tsx', 'components/ui/Button.tsx', 'components/ui/Screen.tsx', 'components/ui/ListRow.tsx',
   'components/ui/SectionHeader.tsx', 'components/ui/Chip.tsx', 'components/ui/EmptyBlock.tsx',
   'components/ui/Sheet.tsx', 'components/ui/Banner.tsx', 'components/ui/TextField.tsx',
   'components/ui/SegmentedControl.tsx', 'components/ui/IconButton.tsx',
+  'app/(tabs)/search.tsx', 'app/(tabs)/feeds.tsx', 'app/(tabs)/index.tsx',
 ]) {
   if (!read(file).includes('translateText')) throw new Error('Shared UI is not localized: ' + file);
 }
