@@ -29,6 +29,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.maglev",
+      "supportsRTL": true,
       "permissions": [
         "INTERNET",
         "ACCESS_NETWORK_STATE",
