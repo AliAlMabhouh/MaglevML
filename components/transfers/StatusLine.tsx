@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { LocalizedText as Text } from '../LocalizedText';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, monoSlotWidth, spacing, type } from '../../constants/theme';
 import { PixelIcon } from '../PixelIcon';
