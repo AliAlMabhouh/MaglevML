@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useMemo } from 'react';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
