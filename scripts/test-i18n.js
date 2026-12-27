@@ -42,7 +42,7 @@ for (const file of [
 for (const file of ['app/(tabs)/search.tsx', 'app/(tabs)/feeds.tsx', 'app/(tabs)/index.tsx']) {
   if (!read(file).includes('LocalizedText as Text')) throw new Error('Localized text wrapper is missing: ' + file);
 }
-const workflowKeys = ['queueAdd', 'queueNotStarted', 'queueStartAll', 'feedsNoneTitle', 'feedsNoneBody', 'feedsNothingNewTitle', 'feedsNothingNewBody', 'newFeedSubtitle', 'feedAlreadyFollowed', 'feedInvalidUrl'];
+const workflowKeys = ['queueAdd', 'queueNotStarted', 'queueStartAll', 'feedsNoneTitle', 'feedsNoneBody', 'feedsNothingNewTitle', 'feedsNothingNewBody', 'newFeedSubtitle', 'feedAlreadyFollowed', 'feedInvalidUrl', 'downloadConnecting', 'downloadWaitingServer', 'downloadFinishing', 'downloadFolderUnavailable', 'downloadFileMissing', 'downloadFileChanged', 'downloadLinkNotFile', 'downloadChecksumMismatch', 'downloadNoApp', 'downloadServerStopped'];
 const workflowCatalog = i18n.slice(i18n.indexOf('const workflowMessages:'));
 for (const code of expected.filter((code) => code !== 'en')) {
   const start = workflowCatalog.indexOf('  ' + code + ': {');
