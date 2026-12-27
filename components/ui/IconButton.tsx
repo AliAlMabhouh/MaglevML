@@ -1,6 +1,8 @@
 import React, { useMemo, useRef } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, motion, radius, spacing, touch, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName, PixelIconSize } from '../PixelIcon';
 import { animateTo, useReduceMotion, useSnapOnActivate } from '../motion';
@@ -46,6 +48,7 @@ export function IconButton({
   pressableRef,
 }: IconButtonProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const reduce = useReduceMotion();
   const showBadge = typeof badge === 'number' && badge > 0;
@@ -68,7 +71,7 @@ export function IconButton({
       testID={testID}
       pressableRef={pressableRef}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
+      accessibilityLabel={accessibilityLabel ? translateText(language, accessibilityLabel) : accessibilityLabel}
       accessibilityState={{ disabled, selected }}
       feedback="sink"
       onPressIn={() => animateTo(press, 1, motion.duration.press, reduce)}
