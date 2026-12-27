@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { FlatList, Linking, Share, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { FlatList, Linking, Share, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { maglevEngine, type DetailFile, type FilePriority, type TorrentLimits } from 'maglev-engine';
