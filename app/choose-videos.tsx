@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../components/LocalizedText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Image, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Image, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { maglevEngine, type SignInMode, type VideoQueue } from 'maglev-engine';
 import { useTheme } from '../context/ThemeContext';
