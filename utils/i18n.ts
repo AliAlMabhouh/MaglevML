@@ -16,7 +16,8 @@ export type TranslationKey =
   | 'back' | 'clear' | 'cancel' | 'retry' | 'remove' | 'add' | 'save' | 'delete'
   | 'close' | 'done' | 'continue' | 'next' | 'previous' | 'stop' | 'pause' | 'resume'
   | 'open' | 'edit' | 'rename' | 'copy' | 'share' | 'all' | 'newFeed' | 'markAllSeen'
-  | 'removeFeed' | 'refresh' | 'loading' | 'noResults' | 'yes' | 'no' | 'confirm' | 'download' | 'play';
+  | 'removeFeed' | 'refresh' | 'loading' | 'noResults' | 'yes' | 'no' | 'confirm' | 'download' | 'play' | 'recentSearches' | 'category' | 'searching'
+  | 'results' | 'result' | 'searchDisclaimer' | 'moreResults' | 'feedItemsStay';
 
 export interface LanguageOption {
   code: LanguageCode;
@@ -72,6 +73,9 @@ const en: Record<TranslationKey, string> = {
   rename: 'Rename', copy: 'Copy', share: 'Share', all: 'All', newFeed: 'New feed', markAllSeen: 'Mark all seen',
   removeFeed: 'Remove feed', refresh: 'Refresh', loading: 'Loading', noResults: 'No results', yes: 'Yes', no: 'No',
   confirm: 'Confirm', download: 'Download', play: 'Play',
+  recentSearches: 'Recent searches', category: 'Category', searching: 'Searching', results: 'results', result: 'result',
+  searchDisclaimer: 'Maglev does not host or index anything. You are responsible for what you download.',
+  moreResults: 'They will add more results.', feedItemsStay: 'Torrents you already added stay in your list.',
 };
 
 const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, string>>>> = {
@@ -121,7 +125,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "لا",
     confirm: "تأكيد",
     download: "تنزيل",
-    play: "تشغيل"
+    play: "تشغيل",
+    recentSearches: "عمليات البحث الأخيرة",
+    category: "الفئة",
+    searching: "جارٍ البحث",
+    results: "نتائج",
+    result: "نتيجة",
+    searchDisclaimer: "Maglev لا يستضيف أو يفهرس أي محتوى. أنت مسؤول عما تقوم بتنزيله.",
+    moreResults: "ستظهر نتائج إضافية.",
+    feedItemsStay: "تبقى ملفات التورنت التي أضفتها بالفعل في قائمتك."
   },
   de: {
     transfers: 'Downloads', search: 'Suche', feeds: 'Feeds', settings: 'Einstellungen',
@@ -170,7 +182,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Nein",
     confirm: "Bestätigen",
     download: "Herunterladen",
-    play: "Abspielen"
+    play: "Abspielen",
+    recentSearches: "Letzte Suchanfragen",
+    category: "Kategorie",
+    searching: "Suche läuft",
+    results: "Ergebnisse",
+    result: "Ergebnis",
+    searchDisclaimer: "Maglev hostet oder indexiert nichts. Du bist für deine Downloads verantwortlich.",
+    moreResults: "Weitere Ergebnisse werden hinzugefügt.",
+    feedItemsStay: "Bereits hinzugefügte Torrents bleiben in deiner Liste."
   },
   es: {
     transfers: 'Transferencias', search: 'Buscar', feeds: 'Fuentes', settings: 'Ajustes',
@@ -219,7 +239,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "No",
     confirm: "Confirmar",
     download: "Descargar",
-    play: "Reproducir"
+    play: "Reproducir",
+    recentSearches: "Búsquedas recientes",
+    category: "Categoría",
+    searching: "Buscando",
+    results: "resultados",
+    result: "resultado",
+    searchDisclaimer: "Maglev no aloja ni indexa contenido. Eres responsable de lo que descargas.",
+    moreResults: "Se añadirán más resultados.",
+    feedItemsStay: "Los torrents que ya añadiste permanecen en tu lista."
   },
   fa: {
     transfers: 'انتقال‌ها', search: 'جستجو', feeds: 'فیدها', settings: 'تنظیمات',
@@ -267,7 +295,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "خیر",
     confirm: "تأیید",
     download: "دانلود",
-    play: "پخش"
+    play: "پخش",
+    recentSearches: "جستجوهای اخیر",
+    category: "دسته‌بندی",
+    searching: "در حال جستجو",
+    results: "نتایج",
+    result: "نتیجه",
+    searchDisclaimer: "Maglev میزبان یا فهرست‌کننده محتوا نیست. مسئولیت دانلودها با شماست.",
+    moreResults: "نتایج بیشتری اضافه می‌شوند.",
+    feedItemsStay: "تورنت‌هایی که قبلاً اضافه کرده‌اید در فهرست شما باقی می‌مانند."
   },
   fr: {
     transfers: 'Transferts', search: 'Rechercher', feeds: 'Flux', settings: 'Paramètres',
@@ -316,7 +352,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Non",
     confirm: "Confirmer",
     download: "Télécharger",
-    play: "Lire"
+    play: "Lire",
+    recentSearches: "Recherches récentes",
+    category: "Catégorie",
+    searching: "Recherche en cours",
+    results: "résultats",
+    result: "résultat",
+    searchDisclaimer: "Maglev n’héberge ni n’indexe aucun contenu. Vous êtes responsable de vos téléchargements.",
+    moreResults: "D’autres résultats seront ajoutés.",
+    feedItemsStay: "Les torrents déjà ajoutés restent dans votre liste."
   },
   he: {
     transfers: 'העברות', search: 'חיפוש', feeds: 'עדכונים', settings: 'הגדרות',
@@ -364,7 +408,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "לא",
     confirm: "אישור",
     download: "הורדה",
-    play: "הפעלה"
+    play: "הפעלה",
+    recentSearches: "חיפושים אחרונים",
+    category: "קטגוריה",
+    searching: "מחפש",
+    results: "תוצאות",
+    result: "תוצאה",
+    searchDisclaimer: "Maglev אינו מארח או מאנדקס תוכן. האחריות להורדות היא שלך.",
+    moreResults: "יתווספו תוצאות נוספות.",
+    feedItemsStay: "טורנטים שכבר הוספת יישארו ברשימה שלך."
   },
   hi: {
     transfers: 'डाउनलोड', search: 'खोजें', feeds: 'फ़ीड', settings: 'सेटिंग',
@@ -412,7 +464,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "नहीं",
     confirm: "पुष्टि करें",
     download: "डाउनलोड",
-    play: "चलाएँ"
+    play: "चलाएँ",
+    recentSearches: "हाल की खोजें",
+    category: "श्रेणी",
+    searching: "खोज जारी है",
+    results: "परिणाम",
+    result: "परिणाम",
+    searchDisclaimer: "Maglev किसी सामग्री को होस्ट या इंडेक्स नहीं करता। आप अपने डाउनलोड के लिए ज़िम्मेदार हैं।",
+    moreResults: "और परिणाम जोड़े जाएँगे।",
+    feedItemsStay: "आपके पहले से जोड़े गए टोरेंट सूची में बने रहेंगे।"
   },
   id: {
     transfers: 'Unduhan', search: 'Cari', feeds: 'Feed', settings: 'Pengaturan',
@@ -460,7 +520,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Tidak",
     confirm: "Konfirmasi",
     download: "Unduh",
-    play: "Putar"
+    play: "Putar",
+    recentSearches: "Pencarian terbaru",
+    category: "Kategori",
+    searching: "Sedang mencari",
+    results: "hasil",
+    result: "hasil",
+    searchDisclaimer: "Maglev tidak meng-host atau mengindeks apa pun. Anda bertanggung jawab atas unduhan Anda.",
+    moreResults: "Hasil lainnya akan ditambahkan.",
+    feedItemsStay: "Torrent yang sudah ditambahkan tetap ada di daftar Anda."
   },
   it: {
     transfers: 'Trasferimenti', search: 'Cerca', feeds: 'Feed', settings: 'Impostazioni',
@@ -509,7 +577,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "No",
     confirm: "Conferma",
     download: "Scarica",
-    play: "Riproduci"
+    play: "Riproduci",
+    recentSearches: "Ricerche recenti",
+    category: "Categoria",
+    searching: "Ricerca in corso",
+    results: "risultati",
+    result: "risultato",
+    searchDisclaimer: "Maglev non ospita né indicizza contenuti. Sei responsabile dei download che esegui.",
+    moreResults: "Verranno aggiunti altri risultati.",
+    feedItemsStay: "I torrent già aggiunti restano nel tuo elenco."
   },
   ja: {
     transfers: 'ダウンロード', search: '検索', feeds: 'フィード', settings: '設定',
@@ -557,7 +633,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "いいえ",
     confirm: "確認",
     download: "ダウンロード",
-    play: "再生"
+    play: "再生",
+    recentSearches: "最近の検索",
+    category: "カテゴリ",
+    searching: "検索中",
+    results: "件の結果",
+    result: "件の結果",
+    searchDisclaimer: "Maglevはコンテンツをホストまたはインデックス化しません。ダウンロードはご自身の責任で行ってください。",
+    moreResults: "さらに結果が追加されます。",
+    feedItemsStay: "追加済みのトレントはリストに残ります。"
   },
   ko: {
     transfers: '전송', search: '검색', feeds: '피드', settings: '설정',
@@ -605,7 +689,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "아니요",
     confirm: "확인",
     download: "다운로드",
-    play: "재생"
+    play: "재생",
+    recentSearches: "최근 검색",
+    category: "카테고리",
+    searching: "검색 중",
+    results: "개 결과",
+    result: "개 결과",
+    searchDisclaimer: "Maglev는 콘텐츠를 호스팅하거나 색인화하지 않습니다. 다운로드에 대한 책임은 사용자에게 있습니다.",
+    moreResults: "결과가 더 추가됩니다.",
+    feedItemsStay: "이미 추가한 토렌트는 목록에 유지됩니다."
   },
   nl: {
     transfers: 'Downloads', search: 'Zoeken', feeds: 'Feeds', settings: 'Instellingen',
@@ -654,7 +746,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Nee",
     confirm: "Bevestigen",
     download: "Downloaden",
-    play: "Afspelen"
+    play: "Afspelen",
+    recentSearches: "Recente zoekopdrachten",
+    category: "Categorie",
+    searching: "Zoeken",
+    results: "resultaten",
+    result: "resultaat",
+    searchDisclaimer: "Maglev host of indexeert niets. Je bent zelf verantwoordelijk voor wat je downloadt.",
+    moreResults: "Er worden meer resultaten toegevoegd.",
+    feedItemsStay: "Torrents die je al hebt toegevoegd blijven in je lijst."
   },
   pl: {
     transfers: 'Transfery', search: 'Szukaj', feeds: 'Kanały', settings: 'Ustawienia',
@@ -703,7 +803,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Nie",
     confirm: "Potwierdź",
     download: "Pobierz",
-    play: "Odtwórz"
+    play: "Odtwórz",
+    recentSearches: "Ostatnie wyszukiwania",
+    category: "Kategoria",
+    searching: "Wyszukiwanie",
+    results: "wyników",
+    result: "wynik",
+    searchDisclaimer: "Maglev nie hostuje ani nie indeksuje treści. Odpowiadasz za pobierane pliki.",
+    moreResults: "Zostaną dodane kolejne wyniki.",
+    feedItemsStay: "Dodane już torrenty pozostają na Twojej liście."
   },
   pt: {
     transfers: 'Transferências', search: 'Pesquisar', feeds: 'Feeds', settings: 'Definições',
@@ -752,7 +860,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Não",
     confirm: "Confirmar",
     download: "Transferir",
-    play: "Reproduzir"
+    play: "Reproduzir",
+    recentSearches: "Pesquisas recentes",
+    category: "Categoria",
+    searching: "A pesquisar",
+    results: "resultados",
+    result: "resultado",
+    searchDisclaimer: "O Maglev não aloja nem indexa conteúdo. É responsável pelos downloads que faz.",
+    moreResults: "Serão adicionados mais resultados.",
+    feedItemsStay: "Os torrents que já adicionou permanecem na sua lista."
   },
   ru: {
     transfers: 'Загрузки', search: 'Поиск', feeds: 'Ленты', settings: 'Настройки',
@@ -800,7 +916,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Нет",
     confirm: "Подтвердить",
     download: "Скачать",
-    play: "Воспроизвести"
+    play: "Воспроизвести",
+    recentSearches: "Недавние запросы",
+    category: "Категория",
+    searching: "Поиск",
+    results: "результатов",
+    result: "результат",
+    searchDisclaimer: "Maglev не размещает и не индексирует контент. Вы несёте ответственность за свои загрузки.",
+    moreResults: "Будут добавлены дополнительные результаты.",
+    feedItemsStay: "Уже добавленные торренты останутся в вашем списке."
   },
   tr: {
     transfers: 'İndirmeler', search: 'Ara', feeds: 'Akışlar', settings: 'Ayarlar',
@@ -849,7 +973,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Hayır",
     confirm: "Onayla",
     download: "İndir",
-    play: "Oynat"
+    play: "Oynat",
+    recentSearches: "Son aramalar",
+    category: "Kategori",
+    searching: "Aranıyor",
+    results: "sonuç",
+    result: "sonuç",
+    searchDisclaimer: "Maglev hiçbir içeriği barındırmaz veya dizine eklemez. İndirdiklerinizden siz sorumlusunuz.",
+    moreResults: "Daha fazla sonuç eklenecek.",
+    feedItemsStay: "Eklediğiniz torrentler listenizde kalır."
   },
   uk: {
     transfers: 'Завантаження', search: 'Пошук', feeds: 'Стрічки', settings: 'Налаштування',
@@ -897,7 +1029,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "Ні",
     confirm: "Підтвердити",
     download: "Завантажити",
-    play: "Відтворити"
+    play: "Відтворити",
+    recentSearches: "Останні пошуки",
+    category: "Категорія",
+    searching: "Пошук",
+    results: "результатів",
+    result: "результат",
+    searchDisclaimer: "Maglev не розміщує та не індексує вміст. Ви відповідаєте за свої завантаження.",
+    moreResults: "Буде додано більше результатів.",
+    feedItemsStay: "Торренти, які ви вже додали, залишаться у списку."
   },
   ur: {
     transfers: 'ڈاؤن لوڈز', search: 'تلاش', feeds: 'فیڈز', settings: 'ترتیبات',
@@ -945,7 +1085,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "نہیں",
     confirm: "تصدیق",
     download: "ڈاؤن لوڈ",
-    play: "چلائیں"
+    play: "چلائیں",
+    recentSearches: "حالیہ تلاشیں",
+    category: "زمرہ",
+    searching: "تلاش جاری ہے",
+    results: "نتائج",
+    result: "نتیجہ",
+    searchDisclaimer: "Maglev کسی مواد کی میزبانی یا اشاریہ بندی نہیں کرتا۔ آپ اپنے ڈاؤن لوڈز کے ذمہ دار ہیں۔",
+    moreResults: "مزید نتائج شامل کیے جائیں گے۔",
+    feedItemsStay: "آپ کے پہلے سے شامل کردہ ٹورینٹس فہرست میں رہیں گے۔"
   },
   zh: {
     transfers: '下载', search: '搜索', feeds: '订阅源', settings: '设置',
@@ -993,7 +1141,15 @@ const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, stri
     no: "否",
     confirm: "确认",
     download: "下载",
-    play: "播放"
+    play: "播放",
+    recentSearches: "最近搜索",
+    category: "类别",
+    searching: "正在搜索",
+    results: "个结果",
+    result: "个结果",
+    searchDisclaimer: "Maglev 不托管或索引任何内容。您需要对下载内容负责。",
+    moreResults: "将添加更多结果。",
+    feedItemsStay: "已添加的种子仍会保留在列表中。"
   },
 };
 
@@ -1041,6 +1197,13 @@ const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
   'on': 'on', 'enabled': 'on', 'off': 'off', 'disabled': 'off',
   'unlimited': 'unlimited', 'charging only': 'chargingOnly', 'wi-fi only': 'wifiOnly',
   'wifi only': 'wifiOnly',
+  'recent searches': 'recentSearches', 'category': 'category', 'searching': 'searching',
+  'results': 'results', 'result': 'result',
+  'maglev doesn\'t host or index anything. you\'re responsible for what you download.': 'searchDisclaimer',
+  'maglev does not host or index anything. you are responsible for what you download.': 'searchDisclaimer',
+  'they\'ll add more results.': 'moreResults', 'they will add more results.': 'moreResults',
+  'torrents you already added stay in your list.': 'feedItemsStay',
+
   'fix': 'retry', 'dismiss': 'close', 'add anyway': 'add', 'clear finished': 'clear',
   'auto-download rules': 'autoDownload', 'stop searching': 'stop', 'filter': 'search',
   'filter by name': 'search', 'search torrents': 'search', 'open the browser': 'browser',
