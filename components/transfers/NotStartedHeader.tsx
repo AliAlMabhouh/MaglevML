@@ -28,7 +28,7 @@ export const NotStartedHeader = memo(function NotStartedHeader({ count, canStart
       <Text style={styles.title} accessibilityRole="header">
         {`${translate(language, 'queueNotStarted')} · ${count}`}
       </Text>
-      {canStart ? <Button label={queueCopy.startAll} icon="play" variant="secondary" disabled={busy} onPress={onStartAll} accessibilityLabel={translate(language, 'queueStartAll')} /> : null}
+      {canStart ? <Button label={queueCopy.startAll} icon="play" variant="secondary" disabled={busy} onPress={onStartAll} accessibilityLabel={`${translate(language, 'queueStartAll')} · ${count}`} /> : null}
     </View>
   );
 });
