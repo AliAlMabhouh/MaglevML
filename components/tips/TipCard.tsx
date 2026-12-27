@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, spacing, type } from '../../constants/theme';
 import { tipsCopy, type Tip } from '../../constants/tipsCopy';
 import { PixelIcon } from '../PixelIcon';
 import { Button } from '../ui';
@@ -92,15 +92,15 @@ const makeStyles = (c: ThemeColors) =>
     card: {
       flex: 1,
       backgroundColor: c.surface,
-      borderRadius: radius.lg,
+      borderRadius: 24,
       borderWidth: 1,
-      borderColor: c.border,
+      borderColor: c.outline,
       overflow: 'hidden',
     },
     picture: {
       backgroundColor: c.bg,
       borderBottomWidth: 1,
-      borderBottomColor: c.border,
+      borderBottomColor: c.outline,
       alignItems: 'center',
       justifyContent: 'center',
       gap: spacing.lg,
@@ -108,7 +108,7 @@ const makeStyles = (c: ThemeColors) =>
     tile: {
       width: 96,
       height: 96,
-      borderRadius: radius.xl,
+      borderRadius: 24,
       borderWidth: 1,
       borderColor: c.borderStrong,
       backgroundColor: c.surface,

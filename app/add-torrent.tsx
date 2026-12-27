@@ -1334,7 +1334,7 @@ const makeStyles = (c: ThemeColors) =>
       paddingTop: spacing.md,
       gap: spacing.sm,
       borderTopWidth: 1,
-      borderTopColor: c.border,
-      backgroundColor: c.bg,
+      borderTopColor: c.outline,
+      backgroundColor: c.surface,
     },
   });

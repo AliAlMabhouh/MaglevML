@@ -15,20 +15,10 @@ import { DEFAULT_FONT_STYLE, FONT_NAMES, fontFamilies, resolveFontStyle, slotAdv
  *   `...type.brand` for the MAGLEV wordmark only (Silkscreen in every font style). Custom faces have no synthetic bold on
  *   Android, so never pair fontWeight with them; use the Bold/SemiBold face.
  *
- * CONTRAST (WCAG 2.x, computed by the helper below, verified with node):
- *   mode   text/bg  textMuted/bg  textFaint/bg  accentText(lime)/bg  borderStrong/bg
- *   oled   18.33    7.94          5.41           17.16                4.17
- *   dim    16.00    7.95          5.13           15.82                3.89
- *   light  16.42    6.83          4.46           6.47                 3.48
- * Light role colours on bg (#F5F5F0): download 5.43, upload 6.47, success 4.59, paused 5.51,
- * warning 5.84, danger 5.15; accent fill #4D7C0F is 4.57 on bg and 4.99 with white onAccent text.
- * First chip (light): firstFg on firstBg 12.52. selBg/selBorder are fills, not text.
- * Required: text, textMuted, accentText, download, upload, paused, success,
- * warning, danger >= 4.5 against bg; borderStrong >= 3 (interactive outlines).
- * textFaint is for disabled/placeholder hints only (>= 3 everywhere).
- * On light, accent fills use the darkened accent (white onAccent text) so the
- * fill itself has >= 3:1 against paper; lime on paper would be ~1.1:1.
- * firstBg/firstFg/firstBorder style the "First" chip; selBg/selBorder style a selected option card.
+ * CONTRAST (WCAG 2.x): scripts/test-accents.js checks every accent against every mode, surface,
+ * selected-chip tint, focus ring, and danger hue. Keep all semantic foreground roles at 4.5:1 or
+ * better against their intended surfaces; keep interactive outlines and focus marks at 3:1.
+ * Accent fills are always paired with onAccent; accentText is the accessible foreground role.
  */
 
 export type ThemeMode = 'oled' | 'dim' | 'light';
@@ -200,28 +190,28 @@ interface Palette {
 
 export const palettes: Record<ThemeMode, Palette> = {
   oled: {
-    bg: '#05070A', surface: '#0D1117', surfaceRaised: '#161B22',
-    border: '#1F2937', borderStrong: '#6B7280', outline: 'rgba(255, 255, 255, 0.1)',
-    text: '#F3F4F6', textMuted: '#9CA3AF', textFaint: '#7D8590',
-    download: '#00E5FF', upload: '#CCFF00', paused: '#8B949E',
-    success: '#3DDC84', warning: '#FFB020', danger: '#FF4D79', onDanger: '#05070A',
-    overlay: 'rgba(0, 0, 0, 0.85)', dark: true,
+    bg: '#0D1117', surface: '#171C24', surfaceRaised: '#222936',
+    border: '#343D4B', borderStrong: '#7D8797', outline: 'rgba(255, 255, 255, 0.12)',
+    text: '#F4F5FA', textMuted: '#B3BBC9', textFaint: '#8D97A7',
+    download: '#67D8F4', upload: '#B7E58A', paused: '#A1AAB8',
+    success: '#75D6A0', warning: '#F6C66A', danger: '#FF8295', onDanger: '#271016',
+    overlay: 'rgba(4, 7, 12, 0.72)', dark: true,
   },
   dim: {
-    bg: '#111317', surface: '#181B21', surfaceRaised: '#1F232A',
-    border: '#2A2F38', borderStrong: '#6B7380', outline: 'rgba(255, 255, 255, 0.1)',
-    text: '#ECEEF1', textMuted: '#A3AAB5', textFaint: '#7F8793',
-    download: '#00E5FF', upload: '#CCFF00', paused: '#9AA2AD',
-    success: '#3DDC84', warning: '#FFB020', danger: '#FF4D79', onDanger: '#111317',
-    overlay: 'rgba(8, 9, 11, 0.85)', dark: true,
+    bg: '#141922', surface: '#1D2430', surfaceRaised: '#222936',
+    border: '#3A4556', borderStrong: '#8792A3', outline: 'rgba(255, 255, 255, 0.12)',
+    text: '#F0F2F8', textMuted: '#B2BBC9', textFaint: '#8C97A8',
+    download: '#67D8F4', upload: '#B7E58A', paused: '#A1AAB8',
+    success: '#75D6A0', warning: '#F6C66A', danger: '#FF8295', onDanger: '#271016',
+    overlay: 'rgba(8, 12, 18, 0.72)', dark: true,
   },
   light: {
-    bg: '#F5F5F0', surface: '#FFFFFF', surfaceRaised: '#ECECE4',
-    border: '#DAD9CF', borderStrong: '#85837A', outline: 'rgba(0, 0, 0, 0.1)',
-    text: '#15171A', textMuted: '#52555C', textFaint: '#6F7178',
-    download: '#0369A1', upload: '#3F6212', paused: '#5F636B',
-    success: '#15803D', warning: '#8A5200', danger: '#C71F4B', onDanger: '#FFFFFF',
-    overlay: 'rgba(21, 23, 26, 0.55)', dark: false,
+    bg: '#F7F7FC', surface: '#FFFFFF', surfaceRaised: '#EEF0F7',
+    border: '#DDE1EB', borderStrong: '#7C8494', outline: 'rgba(20, 28, 42, 0.12)',
+    text: '#191C24', textMuted: '#555D6D', textFaint: '#747D8D',
+    download: '#08758D', upload: '#527A28', paused: '#626B7B',
+    success: '#287A4B', warning: '#865600', danger: '#B3263E', onDanger: '#FFFFFF',
+    overlay: 'rgba(20, 24, 34, 0.48)', dark: false,
   },
 };
 
@@ -295,7 +285,7 @@ export function buildColors(mode: ThemeMode, accent: AccentName, pureBlack = fal
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32, huge: 40 } as const;
 
-export const radius = { sm: 6, md: 10, lg: 14, xl: 20, pill: 999 } as const;
+export const radius = { sm: 8, md: 12, lg: 16, xl: 28, pill: 999 } as const;
 
 /** Minimum interactive target, in dp. */
 export const touch = { min: 44 } as const;

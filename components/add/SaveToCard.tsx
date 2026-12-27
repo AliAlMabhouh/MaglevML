@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { folderLeaf, type SortCategoryId } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
 import { saveToCard } from '../../constants/copy';
-import { ThemeColors, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, spacing, type } from '../../constants/theme';
 import { friendlySavePath } from '../../utils/sortDestination';
 import { sameChoice, type SaveChoice } from '../../utils/saveChoice';
 import { saveFolder, subfolderName } from '../browser/saveTo';
@@ -324,7 +324,7 @@ function NewFolderSheet({
 
 const makeStyles = (c: ThemeColors, font: 'mono' | 'body') =>
   StyleSheet.create({
-    box: { gap: spacing.xs, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: radius.md, padding: spacing.md },
+    box: { gap: spacing.xs, backgroundColor: c.surface, borderWidth: 1, borderColor: c.outline, borderRadius: 20, padding: spacing.md },
     boxPlain: { gap: spacing.xs },
     meta: { ...(font === 'mono' ? type.mono : type.body), fontSize: type.size.sm, color: c.textMuted },
     dest: { ...type.mono, fontSize: type.size.md, color: c.text },

@@ -1,7 +1,7 @@
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, touch, type } from '../../constants/theme';
 import { folderViewCopy as copy } from '../../constants/copy';
 import { formatBytes } from '../../constants/format';
 import type { TickState } from '../../utils/fileTree';
@@ -141,13 +141,13 @@ const makeStyles = (c: ThemeColors) =>
     card: {
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
+      borderColor: c.outline,
+      borderRadius: 20,
       marginBottom: spacing.sm,
       paddingLeft: spacing.xs,
     },
     cardSkipped: { backgroundColor: 'transparent', borderStyle: 'dashed', opacity: 0.6 },
-    cardSelected: { borderColor: c.accent },
+    cardSelected: { borderColor: alpha(c.accent, 0.55), backgroundColor: alpha(c.accent, 0.12) },
     row: { flexDirection: 'row', alignItems: 'center', minHeight: 56 },
     press: {
       flex: 1,

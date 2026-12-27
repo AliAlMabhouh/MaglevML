@@ -64,8 +64,8 @@ const hueGap = (a, b) => {
         check(`${tag}: accent text on bg`, onBg >= MIN, onBg.toFixed(2));
         check(`${tag}: accent text on surface`, onSurface >= MIN, onSurface.toFixed(2));
         check(`${tag}: accent text on raised surface`, onRaised >= MIN, onRaised.toFixed(2));
-        // A selected Chip: plain text on its 15% accent tint, and its count in plain text on the raised badge.
-        const chipTint = theme.blend(c.accent, c.surface, 0.15);
+        // A selected Chip: plain text on its 20% accent tint, and its count in plain text on the raised badge.
+        const chipTint = theme.blend(c.accent, c.surface, 0.2);
         const chipLabel = contrast(c.text, chipTint);
         const chipCount = contrast(c.text, c.surfaceRaised);
         check(`${tag}: selected chip label`, chipLabel >= MIN, chipLabel.toFixed(2));
@@ -153,7 +153,7 @@ const hueGap = (a, b) => {
 
   console.log('selected chip');
   const chipSrc = read('components/ui/Chip.tsx');
-  check('selected chip keeps the tinted fill and accent border', /selected:\s*\{\s*backgroundColor:\s*alpha\(c\.accent,\s*0\.15\),\s*borderColor:\s*c\.accent\s*\}/.test(chipSrc));
+  check('selected chip uses the MD3 tonal fill without an outline', /selected:\s*\{\s*backgroundColor:\s*alpha\(c\.accent,\s*0\.2\),\s*borderColor:\s*'transparent'\s*\}/.test(chipSrc));
   check('chip label and count use plain text, never accentText on the tint', !/accentText/.test(chipSrc) && !/countSelected/.test(chipSrc));
 
   if (failed) {

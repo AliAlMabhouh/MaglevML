@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { translateText } from '../../utils/i18n';
-import { ThemeColors, backdropOpacity, motion, radius, sheetDragOffset, shouldDismissSheet, spacing, type } from '../../constants/theme';
+import { ThemeColors, backdropOpacity, motion, sheetDragOffset, shouldDismissSheet, spacing, type } from '../../constants/theme';
 import { useMotion } from './useMotion';
 import { useKeyboardInset } from '../assistant/useKeyboardInset';
 import { useOverlayTracking } from '../../utils/overlayTracker';
@@ -399,11 +399,9 @@ const makeStyles = (c: ThemeColors) =>
     backdrop: { ...StyleSheet.absoluteFill, backgroundColor: c.overlay },
     sheet: {
       backgroundColor: c.surface,
-      borderTopLeftRadius: radius.xl,
-      borderTopRightRadius: radius.xl,
-      borderWidth: 1,
-      borderBottomWidth: 0,
-      borderColor: c.border,
+      borderTopLeftRadius: 28,
+      borderTopRightRadius: 28,
+      borderWidth: 0,
       paddingHorizontal: spacing.xl,
       paddingTop: spacing.sm,
     },
@@ -414,7 +412,7 @@ const makeStyles = (c: ThemeColors) =>
     // Not a tap target (the title is its TalkBack label), so the 44 dp rule does not apply.
     grabberOnly: { height: 20, justifyContent: 'center' },
     grabberNoMargin: { marginBottom: 0 },
-    grabber: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: c.borderStrong, marginBottom: spacing.lg },
+    grabber: { alignSelf: 'center', width: 32, height: 4, borderRadius: 2, backgroundColor: c.textFaint, marginBottom: spacing.lg },
     title: { ...type.bodyStrong, fontSize: type.size.xl, color: c.text },
     subtitle: { ...type.body, fontSize: type.size.md, color: c.textMuted, marginTop: spacing.xs },
     content: { marginTop: spacing.lg, flexShrink: 1 },

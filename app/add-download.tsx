@@ -9,7 +9,7 @@ import * as Clipboard from 'expo-clipboard';
 import { consumeTrustedShare, getLinkHeaders, maglevEngine, infoHashToMagnet, isDownloadLink, isShareOpen, isTorrentSource, normalizeIncoming, sanitizeFileName, type SignInMode, type SignInUse, type UrlProbe } from 'maglev-engine';
 import { useTheme } from '../context/ThemeContext';
 import { useMaglevEngine } from '../context/EngineContext';
-import { ThemeColors, radius, spacing, type } from '../constants/theme';
+import { ThemeColors, spacing, type } from '../constants/theme';
 import { formatBytes } from '../constants/format';
 import { haptic } from '../constants/haptics';
 import { StreamSheet } from '../components/browser/StreamSheet';
@@ -1058,7 +1058,7 @@ const makeStyles = (c: ThemeColors) =>
     heading: { ...type.bodyStrong, fontSize: type.size.xl, color: c.text, textAlign: 'center' },
     loadingBar: { width: '70%' },
     peek: { alignSelf: 'stretch', alignItems: 'center', gap: spacing.sm },
-    peekThumb: { width: '100%', aspectRatio: 16 / 9, borderRadius: radius.md, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border },
+    peekThumb: { width: '100%', aspectRatio: 16 / 9, borderRadius: 16, backgroundColor: c.surface, borderWidth: 1, borderColor: c.outline },
     peekTitle: { ...type.bodyStrong, fontSize: type.size.lg, color: c.text, textAlign: 'center' },
     peekChannel: { ...type.body, fontSize: type.size.sm, color: c.textMuted, textAlign: 'center' },
     ext: { ...type.mono, fontSize: type.size.lg, lineHeight: Math.round(type.size.lg * 1.4), color: c.textMuted },

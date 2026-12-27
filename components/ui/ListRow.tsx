@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { translateText } from '../../utils/i18n';
-import { ThemeColors, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, alpha, radius, spacing, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { PressableScale } from './PressableScale';
 import { ExperimentalTag } from './ExperimentalTag';
@@ -197,27 +197,27 @@ function ListRowBody({
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
     row: {
-      minHeight: 56,
+      minHeight: 64,
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.md,
       paddingHorizontal: spacing.lg,
       paddingVertical: spacing.sm,
-      borderRadius: radius.md,
+      borderRadius: radius.lg,
     },
-    pressed: { backgroundColor: c.surfaceRaised },
+    pressed: { backgroundColor: c.selBg, opacity: 0.96 },
     disabled: { opacity: 0.4 },
     tile: {
-      width: 32,
-      height: 32,
-      borderRadius: radius.md,
-      backgroundColor: c.surfaceRaised,
+      width: 40,
+      height: 40,
+      borderRadius: radius.lg,
+      backgroundColor: alpha(c.accent, 0.12),
       alignItems: 'center',
       justifyContent: 'center',
     },
     text: { flex: 1 },
     check: { width: 20, height: 20 },
-    title: { ...type.body, fontSize: type.size.lg },
+    title: { ...type.body, fontSize: type.size.base },
     titleLine: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
     titleShrink: { flexShrink: 1 },
     subtitle: { ...type.body, fontSize: type.size.sm, color: c.textMuted, marginTop: 2 },

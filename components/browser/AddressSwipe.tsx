@@ -246,17 +246,17 @@ export function AddressSwipe({
 
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
-    bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.xs, minHeight: 56 },
-    slot: { flex: 1, minWidth: touch.min, height: touch.min, overflow: 'hidden', borderRadius: radius.md },
+    bar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.xs, minHeight: 64 },
+    slot: { flex: 1, minWidth: touch.min, height: touch.min, overflow: 'hidden', borderRadius: radius.pill },
     fill: { flex: 1, flexDirection: 'row' },
     hint: {
       ...StyleSheet.absoluteFill,
       justifyContent: 'center',
       paddingHorizontal: spacing.md,
-      backgroundColor: c.surface,
+      backgroundColor: c.surfaceRaised,
       borderWidth: 1,
-      borderColor: c.borderStrong,
-      borderRadius: radius.md,
+      borderColor: c.outline,
+      borderRadius: radius.pill,
     },
     hintTitle: { ...type.mono, fontSize: type.size.md, color: c.text },
     hintHost: { ...type.body, fontSize: type.size.sm, color: c.textMuted },

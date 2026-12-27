@@ -121,12 +121,12 @@ const makeStyles = (c: ThemeColors) =>
       minHeight: touch.min,
       padding: 3, // design-exception: track inset 3 gives the active segment an even optical border with its radius
       gap: 3, // design-exception: track inset 3 gives the active segment an even optical border with its radius
-      borderRadius: radius.md,
-      backgroundColor: c.surface,
-      borderWidth: 1,
-      borderColor: c.border,
+      borderRadius: radius.lg,
+      backgroundColor: c.surfaceRaised,
+      borderWidth: 0,
+      borderColor: 'transparent',
     },
-    seg: { flex: 1, flexDirection: 'row', alignItems: 'center', borderRadius: radius.sm + 1, overflow: 'hidden', backgroundColor: 'transparent' },
+    seg: { flex: 1, flexDirection: 'row', alignItems: 'center', borderRadius: radius.md, overflow: 'hidden', backgroundColor: 'transparent' },
     wrapStack: { flexDirection: 'column' },
     segOuter: { flex: 1 },
     segOuterStack: { alignSelf: 'stretch', minHeight: touch.min },

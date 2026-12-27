@@ -11,7 +11,7 @@ import { StepSlide } from '../components/onboarding/StepSlide';
 import { useEngineActions, useEngineState } from '../context/EngineContext';
 import { useSettings } from '../context/SettingsContext';
 import { useTheme } from '../context/ThemeContext';
-import { ThemeColors, radius, spacing, type } from '../constants/theme';
+import { ThemeColors, alpha, radius, spacing, type } from '../constants/theme';
 import { notices, onboarding as copy } from '../constants/copy';
 import { haptic } from '../constants/haptics';
 import Constants from 'expo-constants';
@@ -281,9 +281,9 @@ const makeStyles = (c: ThemeColors) =>
       width: 56,
       height: 56,
       borderRadius: radius.lg,
-      backgroundColor: c.surfaceRaised,
-      borderWidth: 1,
-      borderColor: c.border,
+      backgroundColor: alpha(c.accent, 0.12),
+      borderWidth: 0,
+      borderColor: 'transparent',
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -295,9 +295,9 @@ const makeStyles = (c: ThemeColors) =>
       alignItems: 'center',
       gap: spacing.md,
       paddingHorizontal: spacing.lg,
-      borderRadius: radius.md,
+      borderRadius: 18,
       borderWidth: 1,
-      borderColor: c.border,
+      borderColor: c.outline,
       backgroundColor: c.surface,
     },
     folderText: { ...type.mono, fontSize: type.size.md, color: c.text, flexShrink: 1 },

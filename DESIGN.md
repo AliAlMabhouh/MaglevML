@@ -1,18 +1,18 @@
-# Maglev design guide
+# Maglev Material 3 Expressive design guide
 
-This guide is for people designing or building a new screen in Maglev. It describes what the app looks like today and the rules the existing screens follow, so a new screen reads as part of the same app. Every value below is copied from code. When the code and this page disagree, the code is right and this page has a bug: `scripts/test-design-system.js` catches most drift, and you can open an issue for the rest.
+This guide is for people designing or building a new screen in Maglev. It defines the Material 3 Expressive visual language shared by every screen and component. Every value below is copied from code. When the code and this page disagree, the code is right and this page has a bug: `scripts/test-design-system.js` catches most drift, and you can open an issue for the rest.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first for the process. Open an issue before building a new screen.
 
-Maglev is an Android app that downloads almost any link: video pages, files, magnets and torrents. It is meant to feel minimal, quick and a little playful, with a retro touch that stays readable for anyone.
+Maglev is an Android download manager for video pages, files, magnets and torrents. Its interface follows Material 3 Expressive: clear hierarchy, tonal surfaces, generous shape, confident accent colour and purposeful motion. The pixel identity remains a small brand detail, never a barrier to readability.
 
 ## Principles
 
-1. **Minimal and quick.** A screen shows what the person needs now and nothing else. Rows are one or two lines, surfaces are flat, and nothing waits on an animation. Do: one `ProgressBar` and one status line per transfer card. Don't: add a second line of stats because the data exists.
-2. **Playful, not noisy.** The fun is in small pixel details and short, honest copy, not in motion or colour. Press feedback is a 0.97 scale; entrances are one 220 ms ease-out run. Do: let the finish check hold for a moment (`motion.finishHold`). Don't: add glows, pulsing dots, bounces or springs.
-3. **Retro, but readable.** The look comes from pixel icons and, optionally, the Retro font style. Reading text is always Inter or Space Mono at normal sizes. The MAGLEV wordmark is the only place Silkscreen is fixed (`type.brand`, used by `HeaderBar`). Do: `...type.heading` for a title. Don't: name a font file or set `fontFamily: 'monospace'`.
+1. **Clear, calm hierarchy.** Use a strong screen title, concise section labels and readable body text. Group related controls in tonal surface containers; don't add decoration that competes with the content.
+2. **Expressive, not distracting.** Use the eight accent choices consistently for primary actions, selected states and small icon containers. Animate selection, navigation, sheets and entrances with short ease-out motion; respect reduced-motion settings. Avoid continuous decoration, glows and gratuitous movement.
+3. **Brand, but readable.** Pixel artwork and the MAGLEV wordmark provide identity; the interface itself uses the selected body and heading type styles. Do: `...type.body` for copy and `...type.heading` for titles. Don't: name a font file or set `fontFamily: 'monospace'`.
 4. **Plain words.** Say "Add torrent", "Resume", "Waiting for Wi-Fi", "Storage full". Raw info-hashes appear only under Detail, "Copy magnet". Do: "Couldn't pause this torrent. Try again." Don't: "Network policy gate engaged."
-5. **One primary action.** Each screen or sheet has one `Button variant="primary"`. Everything else is `secondary`, `ghost` or an `IconButton`. Do: one lime button at the bottom of a sheet. Don't: two lime buttons side by side.
+5. **One primary action.** Each screen or sheet has one `Button variant="primary"`. Everything else is `secondary`, `ghost` or an `IconButton`. Do: one accent-filled primary button at the bottom of a sheet. Don't: two primary buttons side by side.
 6. **State is never colour alone.** Pair every colour with text or an icon. A failed transfer has danger-coloured text and the word that says what failed. A selected chip has a different fill and `accessibilityState`. Do: `Banner` draws an icon per tone. Don't: mark an error with a red dot.
 7. **No fake status.** Unknown is shown as unknown ("—"). No `● CORE OK` badges, no version strings in headers, no simulated values. Do: show "—" for an unknown ETA. Don't: show "0 B/s" for a speed the engine has not reported.
 
@@ -57,7 +57,7 @@ Rules that follow from it:
 - Write no hex, `rgb()` or `rgba()` outside `constants/` and `components/brand/`. Use `colors.*` and `alpha(colors.accent, 0.15)` for tints.
 - Build `StyleSheet.create` inside `makeStyles(colors)`, not at module level. `type.*` is read at call time, so a module-level style would keep the font style it was created with.
 - A module-level `StyleSheet` is fine only when it uses no colour and no `type.*`.
-- Surfaces are flat: a 1px `colors.border` hairline, no `shadow*`, no `elevation`.
+- Surfaces use tonal layers and subtle outlines, with no drop shadows or elevation. Use `surface` for cards, `surfaceRaised` for nested controls and pressed states, and `outline` for quiet container edges. Selected controls use a soft accent tint and a visible state indicator.
 
 ### Colour roles
 
@@ -65,26 +65,26 @@ Colours come from `ThemeColors` in `constants/theme.ts`. The table shows the def
 
 | Role | OLED value | Use it for |
 |---|---|---|
-| `bg` | `#05070A` | Screen background. |
-| `surface` | `#0D1117` | Cards, sheets, rows. |
-| `surfaceRaised` | `#161B22` | Pressed rows and raised pieces inside a card. |
-| `border` | `#1F2937` | The 1px hairline around cards and between rows. |
-| `borderStrong` | `#6B7280` | Outlines of controls the user can operate (3:1 or better). |
-| `outline` | `rgba(255, 255, 255, 0.1)` | The thin edge on thumbnails and other images. |
-| `text` | `#F3F4F6` | Primary text. |
-| `textMuted` | `#9CA3AF` | Telemetry, secondary lines, captions. |
-| `textFaint` | `#7D8590` | Disabled and placeholder text only. |
+| `bg` | `#0D1117` | Screen background. |
+| `surface` | `#171C24` | Cards, sheets, rows. |
+| `surfaceRaised` | `#222936` | Pressed rows and raised pieces inside a card. |
+| `border` | `#343D4B` | Dividers and quiet separators inside a surface. |
+| `borderStrong` | `#7D8797` | Outlines of controls the user can operate (3:1 or better). |
+| `outline` | `rgba(255, 255, 255, 0.12)` | Subtle edges on cards, sheets, thumbnails and other containers. |
+| `text` | `#F4F5FA` | Primary text. |
+| `textMuted` | `#B3BBC9` | Telemetry, secondary lines, captions. |
+| `textFaint` | `#8D97A7` | Disabled and placeholder text only. |
 | `accent` | `#CCFF00` | Primary fills, active state, done. A fill, not a text colour. |
 | `onAccent` | dark on dark themes, white on light | Text and icons on an `accent` fill. |
 | `accentText` | `#CCFF00` | Accent-coloured text and icons on `bg` or `surface`. |
-| `download` | `#00E5FF` | Downloading and inbound speed. Becomes blue when the accent is cyan, so it never matches "active". |
-| `upload` | `#CCFF00` | Uploading, seeding. |
-| `paused` | `#8B949E` | Paused and idle. |
-| `success` | `#3DDC84` | A confirmed good outcome in a `Banner`. |
-| `warning` | `#FFB020` | Something needs attention but nothing is lost. |
-| `danger` | `#FF4D79` | Errors and destructive actions. |
+| `download` | `#67D8F4` | Downloading and inbound speed. Becomes blue when the accent is cyan, so it never matches "active". |
+| `upload` | `#B7E58A` | Uploading, seeding. |
+| `paused` | `#A1AAB8` | Paused and idle. |
+| `success` | `#75D6A0` | A confirmed good outcome in a `Banner`. |
+| `warning` | `#F6C66A` | Something needs attention but nothing is lost. |
+| `danger` | `#FF8295` | Errors and destructive actions. |
 | `onDanger` | dark on dark themes, white on light | Text on a `danger` fill. |
-| `overlay` | `rgba(0, 0, 0, 0.85)` | Scrim behind sheets and dialogs. |
+| `overlay` | `rgba(4, 7, 12, 0.72)` | Scrim behind sheets and dialogs. |
 | `focus` | cyan on dark, teal on light | Keyboard and screen-reader focus ring. |
 | `firstBg` | accent at 10% | Background of the "First" chip. |
 | `firstFg` | accent text colour | Text of the "First" chip. |
@@ -146,13 +146,13 @@ Use the scales, not numbers. Both live in `constants/theme.ts`.
 
 | Radius | dp |
 |---|---|
-| `radius.sm` | 6 |
-| `radius.md` | 10 |
-| `radius.lg` | 14 |
-| `radius.xl` | 20 |
+| `radius.sm` | 8 |
+| `radius.md` | 12 |
+| `radius.lg` | 16 |
+| `radius.xl` | 28 |
 | `radius.pill` | 999 |
 
-Screen gutters and card margins are `spacing.lg`. Cards use `radius.lg`. The minimum touch target is `touch.min` (44).
+Screen gutters and card margins are `spacing.lg`. Expressive list and option cards use 20 dp corners; prominent surfaces such as settings groups, transfer cards and stats cards use 24 dp corners; sheets and dialogs use 28 dp corners. Inputs use a clear outlined or tonal container, while chips and compact badges use `radius.pill`. The bottom navigation is 80 dp high before the system inset. The minimum touch target is `touch.min` (44).
 
 ### Motion
 
@@ -208,7 +208,7 @@ Import primitives from `components/ui`. Each one reads the theme, meets the 44 d
 | `LoadingDots` | The loading mark: three small square dots, the one `Button` shows with `loading`. Use it for work in flight inside a row or sheet. Never `ActivityIndicator`. | A progress amount (use `ProgressBar`). | `color` |
 | `IconButton` | A bare icon action in a header or row. The icon itself turns accent on press. | A text action. A button with a filled box. | `icon`, `accessibilityLabel` (required), `onPress`, `size`, `selected`, `badge`, `dot` |
 | `ListRow` | A settings or menu row: title, optional subtitle, trailing value and chevron, or an accessory such as `Toggle`. | A transfer (use the transfer card). | `title`, `subtitle`, `icon`, `value`, `accessory`, `onPress`, `destructive`, `selected`, `disabled` |
-| `SelectionRow` | A multi-select row: full-row tap with `select` haptic, selected accent tint (`alpha(colors.accent, 0.08)`), leading or trailing checkbox, optional leading media or icon, optional `card` border mode, and an independent `trailing` action slot outside the checkbox pressable. | A single-choice option (use `RadioCard` or `ListRow` with `selected`). | `checked`, `onChange`, `title`, `subtitle`, `leading`, `trailing`, `checkboxPosition`, `hideCheckbox`, `card`, `disabled`, `accessibilityLabel` |
+| `SelectionRow` | A multi-select row: full-row tap with `select` haptic, selected accent tint (`alpha(colors.accent, 0.14)`), leading or trailing checkbox, optional leading media or icon, optional `card` border mode, and an independent `trailing` action slot outside the checkbox pressable. | A single-choice option (use `RadioCard` or `ListRow` with `selected`). | `checked`, `onChange`, `title`, `subtitle`, `leading`, `trailing`, `checkboxPosition`, `hideCheckbox`, `card`, `disabled`, `accessibilityLabel` |
 | `Toggle` | On or off. | Choosing among several options. | `value`, `onValueChange`, `accessibilityLabel` (required) |
 | `SegmentedControl` | Pick one of 2 to 5 short options. Side by side while every label fits; when one would wrap (a narrow phone or a large font) the options stack in full-width rows of at least 44 dp. | More than 5 options (use a `Sheet`). | `options`, `value`, `onChange`, `accessibilityLabel` |
 | `Chip` | A filter or a pill in a group. | A button with an action. | `label`, `selected`, `onPress`, `count`, `role` (`button`, `radio`, or `tab` for a bar that switches sections) |
@@ -217,7 +217,7 @@ Import primitives from `components/ui`. Each one reads the theme, meets the 44 d
 | `Sheet` | A bottom sheet for a picker, a form or a destructive choice. Drag down to close. | A short message with one button (use `Dialog`). | `visible`, `onClose`, `title`, `subtitle`, `children`, `returnFocusRef`, `scroll` |
 | `IconActionRow` | The 3 to 5 most-used actions at the top of a ⋮ menu: an icon with a one-line label under it. `destructive` paints one in the danger colour; Delete may sit here because it always confirms. | More than 5 actions, or an action that needs a subtitle (use a `ListRow`). | `actions` (`key`, `icon`, `label`, `onPress`, `disabled`, `active`, `destructive`) |
 | `Dialog` | A short centred message above the app that goes away. | A form or a long list. | `visible`, `onClose`, `title`, `icon`, `children`, `actions` |
-| `SectionHeader` | The label above a group of rows, with an optional action or trailing tag. | A screen title (use `Screen`). | `title`, `actionLabel`, `onAction`, `trailing` |
+| `SectionHeader` | The clear, body-sized heading above a group of rows, with an optional action or trailing tag. | A screen title (use `Screen`). | `title`, `actionLabel`, `onAction`, `trailing` |
 | `ExperimentalTag` | A small pill that marks a feature as experimental (Assistant, video links). | Status or counts; use `Chip`. | none |
 | `EmptyBlock` | An empty or error state: icon, title, one line, at most one primary action. | A loading state. | `icon`, `title`, `body`, `primary`, `secondary`, `error` |
 | `ProgressBar` | Progress of a transfer, or `indeterminate` while Maglev reads a page, probes a link or waits and has no amount to show: it sweeps without stopping, and with reduce motion on it is a still faint fill. Never feed it stepped or made-up percentages; switch to a real `progress` once one exists. | A percentage readout on its own. | `progress` (0 to 1), `tone` (`download`, `seed`, `paused`, `error`), `indeterminate`, `resetKey` |
@@ -252,7 +252,7 @@ To add an icon: open `scripts/gen-icons.js`, add `ourName: 'pixelarticons-file-n
 
 ### The transfer card and its one status line
 
-A transfer is a card (`components/transfers/DownloadCard.tsx`): `colors.surface`, a 1px `colors.border` hairline, `radius.lg`, `spacing.lg` margins. It holds, top to bottom:
+A transfer is a card (`components/transfers/DownloadCard.tsx`): `colors.surface`, a subtle 1px `colors.outline`, 24 dp corners, and `spacing.lg` margins. It holds, top to bottom:
 
 1. The file name in `type.mono`, ending in "…" after the lines chosen in Settings, Appearance, "Transfer name lines" (1, 2, 3 or Full name; 2 by default). The card keeps the height of that many lines, so short names do not change its height.
 2. A `ProgressBar` whose `tone` matches the state.
@@ -309,7 +309,7 @@ Use `FlatList` for anything that can grow. Rows keep a constant height: reserve 
 
 ### Text fields
 
-Use `TextField`, never a bare `TextInput`. It is 44 dp tall (`size="lg"`, 48 dp, for a search box), has a 1 px `borderStrong` hairline, and turns the border accent on focus and danger on error.
+Use `TextField`, never a bare `TextInput`. It is at least 44 dp tall (`size="lg"`, 48 dp, for a search box), uses a 1.5 dp outline over a tonal raised surface, and turns the border accent on focus and danger on error.
 
 - **`mono`** for filenames, URLs, paths, tokens and numbers (`type.mono`). It also turns off autocapitalize, autocorrect and spellcheck. Leave it off for words people write, such as a rule name or a chat message (`type.body`).
 - **`onSurface`** when the field sits inside a sheet or card (`surface` colour). The fill becomes `bg`, so the field reads as a sunken box instead of disappearing into the sheet. Fields on a screen (`bg`) leave it off and get the `surface` fill.

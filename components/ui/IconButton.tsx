@@ -3,7 +3,7 @@ import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { translateText } from '../../utils/i18n';
-import { ThemeColors, motion, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, motion, radius, spacing, touch, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName, PixelIconSize } from '../PixelIcon';
 import { animateTo, useReduceMotion, useSnapOnActivate } from '../motion';
 import { PressableScale } from './PressableScale';
@@ -76,7 +76,7 @@ export function IconButton({
       feedback="sink"
       onPressIn={() => animateTo(press, 1, motion.duration.press, reduce)}
       onPressOut={() => animateTo(press, 0, motion.duration.release, reduce)}
-      style={[styles.box, disabled && styles.disabled]}
+      style={[styles.box, on && styles.selected, disabled && styles.disabled]}
     >
       <Animated.View style={{ transform: [{ scale: snap }] }}>
         {on ? (
@@ -105,7 +105,8 @@ export function IconButton({
 
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
-    box: { width: touch.min, height: touch.min, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
+    box: { width: touch.min, height: touch.min, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
+    selected: { backgroundColor: alpha(c.accent, 0.16) },
     disabled: { opacity: 0.4 },
     badge: {
       position: 'absolute',

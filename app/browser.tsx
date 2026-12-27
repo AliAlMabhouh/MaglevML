@@ -2130,10 +2130,10 @@ const makeStyles = (c: ThemeColors) =>
       alignItems: 'center',
       gap: spacing.sm,
       paddingHorizontal: spacing.md,
-      backgroundColor: c.surface,
-      borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
+      backgroundColor: c.surfaceRaised,
+      borderWidth: 1.5,
+      borderColor: c.borderStrong,
+      borderRadius: radius.pill,
     },
     // A fixed 16×16 box centred in the bar, so the tappable icon lines up with the shield and lock beside it.
     padlock: { width: 24, height: touch.min, alignItems: 'center', justifyContent: 'center' },
@@ -2142,7 +2142,7 @@ const makeStyles = (c: ThemeColors) =>
     savedIcon: { width: 16, height: 16, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
     addressEditing: { borderColor: c.borderStrong },
     // While editing the bar is Back arrow, field, Clear: no tab count, no menu.
-    editBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.xs, paddingRight: spacing.md, minHeight: 56 },
+    editBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.xs, paddingRight: spacing.md, minHeight: 64 },
     clearButton: { width: touch.min, height: touch.min, marginRight: -spacing.md, alignItems: 'center', justifyContent: 'center' },
     input: { fontSize: type.size.md, paddingVertical: 0 },
     idleLabel: { ...type.mono, flex: 1, minWidth: 0, color: c.text, fontSize: type.size.md, paddingVertical: 0 },

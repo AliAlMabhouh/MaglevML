@@ -6,7 +6,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { translateText } from '../../utils/i18n';
-import { ThemeColors, motion, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, alpha, motion, spacing, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { useMotion } from './useMotion';
 import { useOverlayTracking } from '../../utils/overlayTracker';
@@ -215,20 +215,20 @@ const makeStyles = (c: ThemeColors) =>
       maxWidth: MAX_WIDTH,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.xl,
+      borderColor: c.outline,
+      borderRadius: 28,
       padding: spacing.xl,
     },
     scroll: { flexShrink: 1, flexGrow: 0 },
     tile: {
-      width: 48,
-      height: 48,
+      width: 56,
+      height: 56,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
-      backgroundColor: c.surfaceRaised,
+      borderWidth: 0,
+      borderColor: 'transparent',
+      borderRadius: 18,
+      backgroundColor: alpha(c.accent, 0.12),
       marginBottom: spacing.md,
     },
     title: { ...type.bodyStrong, fontSize: type.size.xl, color: c.text },

@@ -5,7 +5,7 @@ import * as Clipboard from 'expo-clipboard';
 import { sanitizeFileName, type FoundItem } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
 import { useEngineActions, useEngineTelemetry } from '../../context/EngineContext';
-import { ThemeColors, radius, spacing, type, touch } from '../../constants/theme';
+import { ThemeColors, spacing, type, touch } from '../../constants/theme';
 import { haptic } from '../../constants/haptics';
 import { banners, empty, foundTray, notices } from '../../constants/copy';
 import { useBrowserPrefs } from '../../utils/prefs/browser';
@@ -498,10 +498,10 @@ const makeStyles = (c: ThemeColors) =>
     thumb: {
       width: 40,
       height: 40,
-      borderRadius: radius.md,
+      borderRadius: 14,
       backgroundColor: c.surfaceRaised,
       borderWidth: 1,
-      borderColor: c.border,
+      borderColor: c.outline,
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',

@@ -151,7 +151,7 @@ const makeStyles = (c: ThemeColors) =>
     strip: { flexDirection: 'row', gap: 2 },
     sq: { flex: 1, aspectRatio: 1 },
     boardBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, paddingHorizontal: spacing.lg },
-    board: { borderTopWidth: 1, borderTopColor: c.border, backgroundColor: c.bg, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
+    board: { borderTopWidth: 1, borderTopColor: c.outline, backgroundColor: c.surface, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
     grpRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     grp: { ...type.bodyStrong, fontSize: type.size.sm, color: c.textMuted, paddingTop: spacing.md },
     brow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 36, borderBottomWidth: 1, borderBottomColor: c.border },

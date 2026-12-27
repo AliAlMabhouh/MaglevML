@@ -3,7 +3,7 @@ import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { translateText } from '../../utils/i18n';
-import { ThemeColors, motion, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, alpha, motion, spacing, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { animateTo, useReduceMotion } from '../motion';
 import { Button } from './Button';
@@ -82,10 +82,10 @@ const makeStyles = (c: ThemeColors) =>
     tile: {
       width: 56,
       height: 56,
-      borderRadius: radius.lg,
-      backgroundColor: c.surfaceRaised,
-      borderWidth: 1,
-      borderColor: c.border,
+      borderRadius: 20,
+      backgroundColor: alpha(c.accent, 0.12),
+      borderWidth: 0,
+      borderColor: 'transparent',
       alignItems: 'center',
       justifyContent: 'center',
     },

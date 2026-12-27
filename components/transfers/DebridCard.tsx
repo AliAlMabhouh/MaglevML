@@ -2,7 +2,7 @@ import { LocalizedText as Text } from '../LocalizedText';
 import React, { memo, useMemo, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, alpha, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, touch, type } from '../../constants/theme';
 import { formatEta } from '../../utils/rates';
 import { debridActionLabel, type DebridRowActionKind } from '../../utils/debridCopy';
 import { downloadCardGlyph } from '../../utils/cardIcon';
@@ -179,8 +179,8 @@ const makeStyles = (c: ThemeColors) =>
       marginHorizontal: spacing.lg,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.lg,
+      borderColor: c.outline,
+      borderRadius: 24,
       overflow: 'hidden',
     },
     press: {
@@ -194,6 +194,6 @@ const makeStyles = (c: ThemeColors) =>
     rail: { width: 24, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
     body: { flex: 1, gap: spacing.sm, justifyContent: 'space-between' },
     actionAnchor: { position: 'absolute', right: spacing.sm, top: '50%', marginTop: -touch.min / 2, width: touch.min, height: touch.min },
-    cardSelected: { borderColor: c.accent, backgroundColor: alpha(c.accent, 0.08) },
+    cardSelected: { borderColor: c.accent, backgroundColor: alpha(c.accent, 0.14) },
     name: { ...type.mono, fontSize: type.size.md, lineHeight: NAME_LINE, color: c.text, flex: 1 },
   });

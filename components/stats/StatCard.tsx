@@ -7,7 +7,7 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, spacing, type } from '../../constants/theme';
 import { PixelIcon, type PixelIconName } from '../PixelIcon';
 import { PressableScale, useNarrowText } from '../ui';
 import type { Parts } from '../../utils/stats/format';
@@ -126,8 +126,8 @@ export const makeStyles = (c: ThemeColors) =>
     card: {
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.lg,
+      borderColor: c.outline,
+      borderRadius: 24,
       padding: 14, // design-exception: tile padding 14 matches the chevron inset (top/right 14) and the minHeight 122 tile geometry
       gap: spacing.sm,
       justifyContent: 'space-between',

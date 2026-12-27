@@ -15,7 +15,7 @@ export interface PixelIconProps {
   accessibilityLabel?: string;
 }
 
-const crisp = { shapeRendering: 'crispEdges' } as object;
+const crisp = { shapeRendering: 'geometricPrecision' } as object;
 
 /**
  * Unrestricted-size renderer behind <PixelIcon/>.

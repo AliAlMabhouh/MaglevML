@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValu
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, motion, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, motion, spacing, touch, type } from '../../constants/theme';
 import { browserTabs } from '../../constants/copy';
 import { haptic } from '../../constants/haptics';
 import { hostOf } from '../../utils/browserUrl';
@@ -354,8 +354,8 @@ const makeStyles = (c: ThemeColors) =>
       paddingRight: spacing.xs,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
+      borderColor: c.outline,
+      borderRadius: 20,
     },
     rowMain: { flex: 1, minHeight: ROW_HEIGHT, justifyContent: 'center', paddingVertical: spacing.sm },
     title: { ...type.mono, fontSize: type.size.md, color: c.text },
@@ -370,7 +370,7 @@ const makeStyles = (c: ThemeColors) =>
       borderWidth: 1,
       borderStyle: 'dashed',
       borderColor: c.borderStrong,
-      borderRadius: radius.md,
+      borderRadius: 20,
     },
     removeOver: { borderColor: c.danger, borderStyle: 'solid' },
     removeText: { ...type.bodyStrong, fontSize: type.size.base, color: c.textMuted },

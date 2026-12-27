@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, spacing, type } from '../../constants/theme';
 import { siteSheetCopy } from '../../constants/copy';
 import { browserSettingsCopy } from '../../constants/browserSettingsCopy';
 import { PixelIcon } from '../PixelIcon';
@@ -145,9 +145,9 @@ const makeStyles = (c: ThemeColors) =>
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
-      backgroundColor: c.surface,
+      borderColor: c.outline,
+      borderRadius: 16,
+      backgroundColor: c.surfaceRaised,
     },
     headText: { flex: 1, minWidth: 0 },
     host: { ...type.mono, fontSize: type.size.md, color: c.text },

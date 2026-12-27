@@ -6,7 +6,7 @@ import { GLYPH_MOVE_MS, GlyphTrack, TAB_GLYPHS, TabGlyphName, tracksOf } from '.
 
 const SIZE = 20;
 const UNIT = SIZE / ICON_VIEWBOX;
-const crisp = { shapeRendering: 'crispEdges' } as object;
+const crisp = { shapeRendering: 'geometricPrecision' } as object;
 /** Centre of the 24-unit grid. A view scales about its own centre, which is this point. */
 const CENTRE = ICON_VIEWBOX / 2;
 

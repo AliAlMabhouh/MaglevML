@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, touch, type } from '../../constants/theme';
 import { browserTabs } from '../../constants/copy';
 import { haptic } from '../../constants/haptics';
 import type { TabGroup } from '../../utils/browser/tabs';
@@ -70,12 +70,12 @@ const makeStyles = (c: ThemeColors) =>
       flexDirection: 'row',
       alignItems: 'center',
       minHeight: 56,
-      borderRadius: radius.md,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: 'transparent',
       paddingRight: spacing.md,
     },
-    rowCurrent: { borderColor: c.accent },
+    rowCurrent: { borderColor: alpha(c.accent, 0.55), backgroundColor: alpha(c.accent, 0.12) },
     dotBox: { width: touch.min, height: touch.min, alignItems: 'center', justifyContent: 'center' },
     text: { flex: 1, paddingVertical: spacing.sm },
     name: { ...type.bodyStrong, fontSize: type.size.base, color: c.text },

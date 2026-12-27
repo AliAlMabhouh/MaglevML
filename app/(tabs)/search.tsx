@@ -6,7 +6,7 @@ import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMaglevEngine } from '../../context/EngineContext';
 import { useSettings } from '../../context/SettingsContext';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, radius, spacing, touch, type } from '../../constants/theme';
 import { PixelIcon } from '../../components/PixelIcon';
 import { Button, ButtonPair, Chip, EmptyBlock, IconButton, PressableScale, Screen, EDGES_NO_BOTTOM, Sheet, TextField, type TextFieldRef } from '../../components/ui';
 import { ResultRow } from '../../components/search/ResultRow';
@@ -971,7 +971,7 @@ const makeStyles = (c: ThemeColors) =>
     chips: { paddingHorizontal: spacing.lg, gap: spacing.sm },
     idle: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xxxl, gap: spacing.xxl },
     recentsWrap: { flexGrow: 0, marginTop: spacing.sm },
-    recentsCard: { borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, paddingBottom: spacing.xs },
+    recentsCard: { borderRadius: 24, borderWidth: 1, borderColor: c.outline, backgroundColor: c.surface, paddingBottom: spacing.xs },
     recentsHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: spacing.lg, paddingRight: spacing.xs },
     recentRow: { flexDirection: 'row', alignItems: 'center', paddingLeft: spacing.lg, paddingRight: spacing.xs },
     recentMain: { flex: 1, minHeight: touch.min },
@@ -982,12 +982,12 @@ const makeStyles = (c: ThemeColors) =>
     wrapRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     disclaimerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingTop: spacing.lg, borderTopWidth: 1, borderTopColor: c.border },
     disclaimer: { ...type.body, flex: 1, fontSize: type.size.xs, lineHeight: 16, color: c.textMuted, textAlign: 'left' },
-    browserBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: touch.min, paddingHorizontal: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: c.borderStrong, backgroundColor: c.surface },
+    browserBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: touch.min, paddingHorizontal: spacing.md, borderRadius: radius.lg, borderWidth: 1.5, borderColor: c.borderStrong, backgroundColor: c.surfaceRaised },
     browserText: { ...type.bodyStrong, fontSize: type.size.md, color: c.text },
     track: { height: 2, backgroundColor: c.border },
     trackFill: { height: 2, backgroundColor: c.accent },
-    fix: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 64, paddingVertical: spacing.sm, paddingLeft: spacing.md, paddingRight: spacing.xs, marginBottom: spacing.sm, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
-    fixMark: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm, borderWidth: 1, borderColor: c.accent },
+    fix: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 64, paddingVertical: spacing.sm, paddingLeft: spacing.md, paddingRight: spacing.xs, marginBottom: spacing.sm, borderRadius: 20, borderWidth: 1, borderColor: c.outline, backgroundColor: c.surface },
+    fixMark: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 14, borderWidth: 0, backgroundColor: alpha(c.accent, 0.14) },
     fixMarkText: { ...type.monoBold, fontSize: type.size.base, color: c.accentText },
     fixText: { flex: 1, gap: spacing.xs },
     fixTitle: { ...type.bodyStrong, fontVariant: ['tabular-nums'], fontSize: type.size.md, color: c.text },

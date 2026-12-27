@@ -1,7 +1,7 @@
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, alpha, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, type } from '../../constants/theme';
 import type { TokenKey } from '../../utils/assistant/glossary';
 import type { ChatItem } from '../../utils/assistant/runtime';
 import { Button } from '../ui';
@@ -68,15 +68,15 @@ export const Message = memo(function Message({ item, onTerm, onOpenSettings, onR
 
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
-    bubble: { maxWidth: '92%', paddingHorizontal: spacing.md, paddingVertical: spacing.sm + 2, borderRadius: radius.md, borderWidth: 1 },
-    user: { alignSelf: 'flex-end', borderColor: c.accent, backgroundColor: 'transparent' },
-    assistant: { alignSelf: 'flex-start', borderColor: c.border, backgroundColor: c.surface },
+    bubble: { maxWidth: '92%', paddingHorizontal: spacing.md, paddingVertical: spacing.sm + 2, borderRadius: 22, borderWidth: 1 },
+    user: { alignSelf: 'flex-end', borderColor: alpha(c.accent, 0.45), backgroundColor: alpha(c.accent, 0.12) },
+    assistant: { alignSelf: 'flex-start', borderColor: c.outline, backgroundColor: c.surface },
     text: { ...type.body, fontSize: type.size.lg, lineHeight: 21, color: c.text },
     note: { ...type.body, fontSize: type.size.md, color: c.textMuted, alignSelf: 'flex-start', paddingHorizontal: spacing.xs },
     error: {
       alignSelf: 'stretch',
       padding: spacing.md,
-      borderRadius: radius.md,
+      borderRadius: 22,
       borderWidth: 1,
       borderColor: alpha(c.danger, 0.4),
       backgroundColor: alpha(c.danger, 0.1),

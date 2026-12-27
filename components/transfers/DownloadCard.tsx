@@ -233,8 +233,8 @@ const makeStyles = (c: ThemeColors) =>
       marginHorizontal: spacing.lg,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.lg,
+      borderColor: c.outline,
+      borderRadius: 24,
       overflow: 'hidden',
     },
     // A row: the left rail (file icon or selection box, full card height) and the text column.
@@ -253,6 +253,6 @@ const makeStyles = (c: ThemeColors) =>
     actionColumn: { position: 'absolute', right: spacing.sm, top: 0, bottom: 0, width: touch.min, justifyContent: 'center', gap: spacing.xs },
     columnTop: { justifyContent: 'flex-start' },
     actionSlot: { width: touch.min, height: touch.min },
-    cardSelected: { borderColor: c.accent, backgroundColor: alpha(c.accent, 0.08) },
+    cardSelected: { borderColor: c.accent, backgroundColor: alpha(c.accent, 0.14) },
     name: { ...type.mono, fontSize: type.size.md, lineHeight: NAME_LINE, color: c.text, flex: 1 },
   });

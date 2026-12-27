@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, spacing, type } from '../../constants/theme';
 
 export interface Stat {
   label: string;
@@ -60,8 +60,8 @@ const makeStyles = (c: ThemeColors) =>
       flexGrow: 1,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
+      borderColor: c.outline,
+      borderRadius: 20,
       paddingVertical: spacing.md,
       paddingHorizontal: spacing.md,
     },

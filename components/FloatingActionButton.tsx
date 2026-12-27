@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { ThemeColors, radius, spacing } from '../constants/theme';
+import { ThemeColors, spacing } from '../constants/theme';
 import { PixelIcon } from './PixelIcon';
 import { PressableScale } from './ui';
 
@@ -29,7 +29,7 @@ const makeStyles = (c: ThemeColors) =>
     fab: {
       width: 56,
       height: 56,
-      borderRadius: radius.lg,
+      borderRadius: 18,
       backgroundColor: c.accent,
       alignItems: 'center',
       justifyContent: 'center',

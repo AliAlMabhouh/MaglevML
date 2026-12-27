@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../context/ThemeContext';
 import { useEngineActions } from '../../context/EngineContext';
-import { ThemeColors, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, touch, type } from '../../constants/theme';
 import { bookmarkCopy } from '../../constants/bookmarkCopy';
 import { browserSettingsCopy } from '../../constants/browserSettingsCopy';
 import { haptic } from '../../constants/haptics';
@@ -278,7 +278,7 @@ const makeStyles = (c: ThemeColors) =>
     root: { flex: 1, backgroundColor: c.bg },
     content: { padding: spacing.lg, paddingBottom: spacing.xxxl },
     empty: { flex: 1, backgroundColor: c.bg },
-    heading: { ...type.heading, fontSize: type.size.md, color: c.text, paddingTop: spacing.lg, paddingBottom: spacing.sm },
+    heading: { ...type.heading, fontSize: type.size.xl, color: c.text, paddingTop: spacing.xl, paddingBottom: spacing.sm },
     hint: { ...type.body, fontSize: type.size.sm, color: c.textMuted, paddingBottom: spacing.sm },
     headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     seeAll: { minHeight: touch.min, minWidth: touch.min, justifyContent: 'center', alignItems: 'flex-end' },
@@ -286,30 +286,30 @@ const makeStyles = (c: ThemeColors) =>
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     tileOuter: { width: '48.5%' },
     tile: {
-      minHeight: 56,
+      minHeight: 64,
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.md,
       padding: spacing.sm,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
+      borderColor: c.outline,
+      borderRadius: 20,
     },
     glyph: {
       width: touch.min,
       height: touch.min,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: c.bg,
-      borderRadius: radius.sm,
+      backgroundColor: alpha(c.accent, 0.12),
+      borderRadius: 16,
     },
     glyphText: { ...type.heading, fontSize: type.size.xl, color: c.accentText },
     tileText: { flex: 1 },
     tileTitle: { ...type.body, fontSize: type.size.base, color: c.text },
     tileSub: { ...type.mono, fontSize: type.size.xs, color: c.textMuted },
     row: {
-      minHeight: 56,
+      minHeight: 64,
       justifyContent: 'center',
       paddingVertical: spacing.sm,
       borderBottomWidth: 1,

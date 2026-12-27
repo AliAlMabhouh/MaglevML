@@ -33,7 +33,7 @@ check(
 check('no hex or rgba literals', !/#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(code));
 check('no raw spacing, radius or size numbers in styles', !/(padding\w*|margin\w*|gap|borderRadius|fontSize|minHeight|height|width):\s*\d{2,}/.test(styles));
 check('no shadows, system monospace or fontWeight', !/shadow|elevation|fontFamily:\s*'monospace'|fontWeight/.test(code));
-check('surface fill and 1 px hairline', /backgroundColor: c\.surface/.test(styles) && /borderWidth: 1/.test(styles));
+check('MD3 raised surface fill and 1.5 px outline', /backgroundColor: c\.surfaceRaised/.test(styles) && /borderWidth: 1\.5/.test(styles));
 check('focus border is colors.accent, error border colors.danger', /focused && !disabled \? colors\.accent/.test(code) && /invalid \? colors\.danger/.test(code));
 check(
   'placeholder, selection and text colours come from the theme',

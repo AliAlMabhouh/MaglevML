@@ -41,7 +41,7 @@ const makeStyles = (_c: ThemeColors) =>
       maxWidth: '100%',
       paddingHorizontal: spacing.sm,
       paddingVertical: 2,
-      borderRadius: radius.sm,
+      borderRadius: radius.pill,
       borderWidth: 1,
     },
     text: { ...type.bodyStrong, fontSize: type.size.sm },

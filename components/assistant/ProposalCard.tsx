@@ -1,7 +1,7 @@
 import React, { memo, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, alpha, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, type } from '../../constants/theme';
 import { CARD_EXPIRED_CAPTION, type CardState } from '../../utils/assistant/cardMachine';
 import type { ProposalCardView } from '../../utils/assistant/runtime';
 import { Button, ButtonPair, Sheet } from '../ui';
@@ -154,8 +154,8 @@ const makeStyles = (c: ThemeColors) =>
       gap: spacing.sm,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
+      borderColor: c.outline,
+      borderRadius: 22,
     },
     cardDanger: { borderColor: alpha(c.danger, 0.5) },
     expired: { gap: spacing.xs, opacity: 0.7 },
@@ -169,7 +169,7 @@ const makeStyles = (c: ThemeColors) =>
     ask: { ...type.bodyStrong, fontSize: type.size.sm, color: c.accentText },
     plan: { gap: spacing.sm },
     planRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-    planNum: { minWidth: 20, height: 20, borderRadius: radius.sm, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
+    planNum: { minWidth: 20, height: 20, borderRadius: 8, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
     planNumText: { ...type.mono, fontSize: type.size.sm, color: c.textMuted },
     step: { ...type.body, flex: 1, fontSize: type.size.base, lineHeight: 20, color: c.text },
     says: { gap: 2 },

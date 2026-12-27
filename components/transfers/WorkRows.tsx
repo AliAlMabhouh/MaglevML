@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import type { VideoJob, VideoQueue } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, type } from '../../constants/theme';
+import { ThemeColors, spacing, type } from '../../constants/theme';
 import { PLAYLIST_COPY as C, linkBatchCopy as BC, quickShareCopy, signInCopy, workRowCopy } from '../../constants/copy';
 import { Button, PressableScale, ProgressBar, type ButtonVariant } from '../ui';
 import { addedCount, alreadyCount, blocksRetry, canTryWithAccount, needAccountCount, notAddedCount } from '../../utils/videoPlaylist';
@@ -274,8 +274,8 @@ const makeStyles = (c: ThemeColors) =>
       marginHorizontal: spacing.lg,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.lg,
+      borderColor: c.outline,
+      borderRadius: 20,
       paddingHorizontal: spacing.lg,
       paddingTop: spacing.md,
       paddingBottom: spacing.sm,

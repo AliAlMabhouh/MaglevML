@@ -19,9 +19,9 @@ import { badgeLabel, useFeedsNewCount } from '../../utils/feeds';
 import { startFeedsBadge } from '../../utils/feedsBadgeStart';
 import { useUnseenReply } from '../../utils/assistantApp/unseenReply';
 
-const PILL_W = 56;
-const PILL_H = 28;
-const ICON = 20;
+const PILL_W = 64;
+const PILL_H = 32;
+const ICON = 24;
 /** The tabs share one row of fixed width, so past this the labels would touch or be cut. The icon names the tab as well. */
 const LABEL_MAX_SCALE = 1.15;
 
@@ -247,8 +247,8 @@ const makeStyles = (c: ThemeColors) =>
       position: 'absolute',
       width: PILL_W,
       height: PILL_H,
-      borderRadius: 8, // design-exception: half of the fixed 16 px badge height
-      backgroundColor: withAlpha(c.accent, 0.16),
+      borderRadius: 16,
+      backgroundColor: withAlpha(c.accent, 0.18),
     },
     // Neutral pill (text on bg) so lime stays with the active tab. Sits on the icon's top-right.
     badge: {
@@ -268,7 +268,7 @@ const makeStyles = (c: ThemeColors) =>
     badgeText: { fontSize: 10, lineHeight: 12, fontFamily: fontFamily.bodyStrong, color: c.bg, fontVariant: ['tabular-nums'] }, // design-exception: badge text in a fixed 16 px badge
     glyph: { width: ICON, height: ICON },
     labelWrap: { marginTop: spacing.xs, alignItems: 'center' },
-    label: { fontSize: type.size.xs, textAlign: 'center' },
+    label: { fontSize: type.size.sm, textAlign: 'center' },
     labelOn: { fontFamily: fontFamily.bodyStrong, color: c.text },
     labelOff: { position: 'absolute', left: 0, right: 0, top: 0, fontFamily: fontFamily.body, color: c.textMuted },
   });

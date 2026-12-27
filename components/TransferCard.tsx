@@ -401,8 +401,8 @@ const makeStyles = (c: ThemeColors) =>
       marginHorizontal: spacing.lg,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.lg,
+      borderColor: c.outline,
+      borderRadius: 24,
       overflow: "hidden",
     },
     // A row: the left rail (file icon or selection box, full card height) and the text column.
@@ -431,7 +431,7 @@ const makeStyles = (c: ThemeColors) =>
     actionSlot: { width: touch.min, height: touch.min },
     cardSelected: {
       borderColor: c.accent,
-      backgroundColor: alpha(c.accent, 0.08),
+      backgroundColor: alpha(c.accent, 0.14),
     },
     nameRow: {
       flexDirection: "row",

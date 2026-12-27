@@ -106,17 +106,16 @@ export function HeaderBar({ actions, selection, cruising = false }: HeaderBarPro
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
     bar: {
-      minHeight: 56,
+      minHeight: 64,
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: spacing.sm,
-      backgroundColor: c.bg,
-      borderBottomWidth: 1,
-      borderBottomColor: c.border,
+      backgroundColor: c.surface,
+      borderBottomWidth: 0,
     },
     // zIndex: the mark flies over the action buttons when tapped.
     brand: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingLeft: spacing.sm, zIndex: 1 },
-    brandTitle: { ...type.brand, fontSize: type.size.base, color: c.text },
+    brandTitle: { ...type.brand, fontSize: type.size.xl, color: c.text },
     actions: { flexDirection: 'row', alignItems: 'center' },
     selectedText: { ...type.bodyStrong, fontSize: type.size.xl, color: c.text, flex: 1, marginLeft: spacing.xs },
   });

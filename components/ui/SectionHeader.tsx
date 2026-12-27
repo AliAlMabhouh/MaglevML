@@ -52,16 +52,17 @@ const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
     row: {
       minHeight: touch.min,
+      paddingTop: spacing.sm,
       flexDirection: 'row',
-      alignItems: 'flex-end',
+      alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: spacing.lg,
-      paddingBottom: spacing.sm,
+      paddingBottom: spacing.xs,
     },
     title: {
       ...type.bodyStrong,
-      fontSize: type.size.sm,
-      color: c.textMuted,
+      fontSize: type.size.xl,
+      color: c.text,
       flexShrink: 1,
     },
     trailing: { marginLeft: spacing.sm, marginRight: 'auto' },

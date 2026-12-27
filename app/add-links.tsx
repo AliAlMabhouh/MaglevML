@@ -386,13 +386,13 @@ export default function AddLinksScreen() {
 
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
-    sum: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.sm, borderBottomWidth: 1, borderBottomColor: c.border },
+    sum: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.sm, borderBottomWidth: 1, borderBottomColor: c.outline },
     counts: { ...type.body, fontSize: type.size.md, color: c.textMuted },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     list: { flex: 1 },
     row: { minHeight: 64, borderBottomWidth: 1, borderBottomColor: c.border },
     line: { ...type.body, fontSize: type.size.sm, color: c.textMuted, marginTop: spacing.xs },
-    foot: { padding: spacing.lg, gap: spacing.sm, borderTopWidth: 1, borderTopColor: c.border, backgroundColor: c.bg },
+    foot: { padding: spacing.lg, gap: spacing.sm, borderTopWidth: 1, borderTopColor: c.outline, backgroundColor: c.surface },
     optionsRow: { flexDirection: 'row', alignItems: 'center', minHeight: touch.min, gap: spacing.sm },
     optionsText: { ...type.body, fontSize: type.size.md, color: c.text, flex: 1 },
     sheetBody: { gap: spacing.md, paddingBottom: spacing.lg },

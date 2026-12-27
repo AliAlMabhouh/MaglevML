@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, radius, spacing, touch, type } from '../../constants/theme';
 import { browserTabs } from '../../constants/copy';
 import { haptic } from '../../constants/haptics';
 import { hostOf } from '../../utils/browserUrl';
@@ -90,10 +90,10 @@ const makeStyles = (c: ThemeColors) =>
     bar: {
       flexDirection: 'row',
       alignItems: 'center',
-      height: 48,
+      height: 56,
       backgroundColor: c.surface,
       borderTopWidth: 1,
-      borderTopColor: c.border,
+      borderTopColor: c.outline,
       paddingLeft: spacing.xs,
     },
     groupButton: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: touch.min, maxWidth: 120, paddingHorizontal: spacing.sm },
@@ -101,7 +101,7 @@ const makeStyles = (c: ThemeColors) =>
     scroll: { flex: 1 },
     chips: { alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.xs },
     chipTarget: { minWidth: touch.min, minHeight: touch.min, alignItems: 'center', justifyContent: 'center' },
-    chip: { paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: radius.sm, borderWidth: 1, borderColor: c.border },
-    chipActive: { borderColor: c.accent },
+    chip: { paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: radius.pill, borderWidth: 1, borderColor: c.outline, backgroundColor: c.surfaceRaised },
+    chipActive: { borderColor: alpha(c.accent, 0.55), backgroundColor: alpha(c.accent, 0.14) },
     chipText: { ...type.mono, fontSize: type.size.sm, color: c.textMuted },
   });

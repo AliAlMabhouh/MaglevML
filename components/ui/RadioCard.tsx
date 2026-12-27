@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, radius, spacing, touch, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { PressableScale } from './PressableScale';
 
@@ -80,26 +80,27 @@ const makeStyles = (c: ThemeColors) =>
       paddingVertical: spacing.md,
       paddingHorizontal: spacing.md,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
-      backgroundColor: c.bg,
+      borderColor: c.outline,
+      borderRadius: 20,
+      backgroundColor: c.surface,
     },
     top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     dashed: { borderStyle: 'dashed', backgroundColor: 'transparent' },
     selected: { borderStyle: 'solid', borderColor: c.selBorder, backgroundColor: c.selBg },
     iconBox: {
-      width: 32,
-      height: 32,
+      width: 40,
+      height: 40,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.sm,
+      borderWidth: 0,
+      borderColor: 'transparent',
+      borderRadius: radius.lg,
+      backgroundColor: alpha(c.accent, 0.14),
     },
     main: { flex: 1, minWidth: touch.min, minHeight: touch.min - 20 },
     faded: { opacity: 0.7 },
     titleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
-    title: { ...type.monoBold, fontSize: type.size.md, color: c.text },
+    title: { ...type.bodyStrong, fontSize: type.size.lg, color: c.text },
     desc: { ...type.body, fontSize: type.size.sm, lineHeight: 17, color: c.textMuted, marginTop: spacing.xs },
     radio: {
       width: 18,

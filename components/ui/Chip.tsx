@@ -67,9 +67,9 @@ const makeStyles = (c: ThemeColors) =>
       borderRadius: radius.pill,
       borderWidth: 1,
     },
-    idle: { backgroundColor: c.surface, borderColor: c.border },
-    pressed: { backgroundColor: c.surfaceRaised, borderColor: c.border },
-    selected: { backgroundColor: alpha(c.accent, 0.15), borderColor: c.accent },
+    idle: { backgroundColor: c.surfaceRaised, borderColor: 'transparent' },
+    pressed: { backgroundColor: c.selBg, borderColor: 'transparent' },
+    selected: { backgroundColor: alpha(c.accent, 0.2), borderColor: 'transparent' },
     disabled: { opacity: 0.4 },
     label: { ...type.bodyStrong, fontSize: type.size.md, flexShrink: 1 },
     count: {

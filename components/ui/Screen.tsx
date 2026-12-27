@@ -108,8 +108,8 @@ const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
     root: { flex: 1, backgroundColor: c.bg },
     fill: { flex: 1 },
-    header: { minHeight: 56, flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.sm },
-    title: { ...type.heading, fontSize: type.size.xl, color: c.text, flex: 1, marginLeft: spacing.xs },
+    header: { minHeight: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.sm },
+    title: { ...type.heading, fontSize: type.size.xxl, color: c.text, flex: 1, marginLeft: spacing.xs },
     titleNoBack: { marginLeft: spacing.sm },
     spacer: { flex: 1 },
     actions: { flexDirection: 'row', alignItems: 'center' },

@@ -257,9 +257,9 @@ const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
     card: {
       backgroundColor: c.surface,
-      borderRadius: radius.lg,
+      borderRadius: 24,
       borderWidth: 1,
-      borderColor: c.border,
+      borderColor: c.outline,
       paddingVertical: spacing.xs,
       overflow: 'hidden',
     },

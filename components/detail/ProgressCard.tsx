@@ -60,15 +60,15 @@ const makeStyles = (c: ThemeColors) =>
     summary: {
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.lg,
+      borderColor: c.outline,
+      borderRadius: 24,
       padding: spacing.lg,
       marginBottom: spacing.md,
       gap: spacing.md,
     },
     summaryTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
     summaryTopStacked: { flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', gap: spacing.xs },
-    badge: { flexShrink: 1, alignSelf: 'flex-start', maxWidth: '100%', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm, borderWidth: 1 },
+    badge: { flexShrink: 1, alignSelf: 'flex-start', maxWidth: '100%', paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.pill, borderWidth: 1 },
     badgeText: { ...type.bodyStrong, fontSize: type.size.sm },
     percent: { flexShrink: 0, ...type.monoBold, fontSize: type.size.xxl, color: c.text },
   });

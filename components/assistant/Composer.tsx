@@ -95,7 +95,7 @@ export function Composer({ busy, onSend, onStop, modelText, onOpenModel, context
 
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
-    outer: { borderTopWidth: 1, borderTopColor: c.border, backgroundColor: c.bg },
+    outer: { borderTopWidth: 1, borderTopColor: c.outline, backgroundColor: c.surface },
     meta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingHorizontal: spacing.lg },
     model: { flexShrink: 1, minHeight: touch.min, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     modelText: { ...type.mono, flexShrink: 1, fontSize: type.size.sm, color: c.textMuted },
@@ -108,7 +108,7 @@ const makeStyles = (c: ThemeColors) =>
       paddingBottom: spacing.sm,
     },
     inputWrap: { flex: 1 },
-    action: { minWidth: 56, minHeight: touch.min, paddingHorizontal: spacing.xs, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
+    action: { minWidth: 56, minHeight: touch.min, paddingHorizontal: spacing.xs, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
     actionText: { ...type.bodyStrong, fontSize: type.size.md },
     pressed: { backgroundColor: c.surfaceRaised },
     off: { opacity: 0.4 },

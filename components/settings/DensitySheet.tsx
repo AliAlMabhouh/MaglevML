@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { TelemetryDensity } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, spacing, type, radius } from '../../constants/theme';
+import { ThemeColors, spacing, type } from '../../constants/theme';
 import { PixelIcon, type PixelIconName } from '../PixelIcon';
 import { PressableScale, SegmentedControl, Sheet } from '../ui';
 import { DensityPreview, type PreviewKind } from './DensityPreview';
@@ -100,7 +100,7 @@ const makeStyles = (c: ThemeColors) =>
     kindSwitch: { width: 188 },
     cards: { flexDirection: 'row', gap: spacing.sm + 2, alignItems: 'stretch' },
     cardOuter: { flex: 1, minWidth: 0 },
-    card: { borderRadius: radius.lg, padding: spacing.sm, borderWidth: 1, backgroundColor: c.surface, gap: spacing.sm },
+    card: { borderRadius: 20, padding: spacing.sm, borderWidth: 1, borderColor: c.outline, backgroundColor: c.surface, gap: spacing.sm },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 24 },
     name: { ...type.bodyStrong, flex: 1, fontSize: type.size.xl, color: c.text },
     desc: { ...type.body, fontSize: type.size.md, lineHeight: 18, color: c.textMuted },

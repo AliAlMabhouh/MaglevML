@@ -170,16 +170,16 @@ const makeStyles = (c: ThemeColors) =>
     card: {
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.lg,
+      borderColor: c.outline,
+      borderRadius: 24,
       overflow: 'hidden',
     },
     selected: {
-      backgroundColor: alpha(c.accent, 0.08),
+      backgroundColor: alpha(c.accent, 0.14),
     },
     cardSelected: {
       borderColor: c.accent,
-      backgroundColor: alpha(c.accent, 0.08),
+      backgroundColor: alpha(c.accent, 0.14),
     },
     disabled: {
       opacity: 0.6,
@@ -211,8 +211,8 @@ const makeStyles = (c: ThemeColors) =>
       flexShrink: 0,
     },
     box: {
-      borderRadius: radius.sm,
-      borderWidth: 1,
+      borderRadius: 6,
+      borderWidth: 2,
       borderColor: c.borderStrong,
       backgroundColor: 'transparent',
     },

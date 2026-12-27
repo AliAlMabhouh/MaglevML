@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextLayoutEvent, View, useWindowDimensions } from 're
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { translateText } from '../../utils/i18n';
-import { ThemeColors, alpha, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, touch, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { Button } from './Button';
 import { IconButton } from './IconButton';
@@ -150,11 +150,11 @@ const makeStyles = (c: ThemeColors) =>
       alignItems: 'flex-start',
       gap: spacing.md,
       padding: spacing.lg,
-      borderRadius: radius.md,
+      borderRadius: 18,
       borderWidth: 1,
     },
     // Same radius as the banner so the solid fill never peeks out at the corners.
-    backing: { backgroundColor: c.surface, borderRadius: radius.md },
+    backing: { backgroundColor: c.surface, borderRadius: 18 },
     // One row (a title beside its button or dismiss target): everything centres on that target, and the card keeps a
     // 44 pt target inside 12 pt of padding instead of 16.
     oneRow: { alignItems: 'center', paddingVertical: spacing.md },
@@ -170,7 +170,7 @@ const makeStyles = (c: ThemeColors) =>
       paddingLeft: spacing.lg,
       paddingRight: spacing.xs,
       paddingVertical: spacing.xs,
-      borderRadius: radius.md,
+      borderRadius: 18,
       borderWidth: 1,
     },
     compactRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

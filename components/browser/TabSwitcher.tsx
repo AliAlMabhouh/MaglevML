@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
-import { ThemeColors, radius, spacing, touch, type } from '../../constants/theme';
+import { ThemeColors, alpha, spacing, touch, type } from '../../constants/theme';
 import { browserTabs } from '../../constants/copy';
 import { haptic } from '../../constants/haptics';
 import { hostOf } from '../../utils/browserUrl';
@@ -404,22 +404,22 @@ export function TabSwitcher({ state, entries, activeId, onSelect, onClose, onNew
 const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
     root: { ...StyleSheet.absoluteFill, backgroundColor: c.bg, zIndex: 10 },
-    header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.xs, minHeight: 56 },
+    header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.xs, minHeight: 64 },
     heading: { ...type.heading, flex: 1, fontSize: type.size.lg, color: c.text },
     list: { padding: spacing.md, gap: spacing.sm },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      minHeight: 56,
+      minHeight: 64,
       paddingLeft: spacing.md,
       paddingRight: spacing.xs,
       backgroundColor: c.surface,
       borderWidth: 1,
-      borderColor: c.border,
-      borderRadius: radius.md,
+      borderColor: c.outline,
+      borderRadius: 20,
     },
-    rowActive: { borderColor: c.accent },
-    rowMain: { flex: 1, minHeight: 56, justifyContent: 'center', paddingVertical: spacing.sm },
+    rowActive: { borderColor: alpha(c.accent, 0.55), backgroundColor: alpha(c.accent, 0.1) },
+    rowMain: { flex: 1, minHeight: 64, justifyContent: 'center', paddingVertical: spacing.sm },
     tabRow: { minHeight: touch.min },
     tabMain: { minHeight: touch.min, paddingVertical: spacing.xs },
     tabLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
