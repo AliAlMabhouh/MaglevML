@@ -3,6 +3,8 @@ import { ScrollView, StyleSheet, Text, View, ViewStyle, StyleProp } from 'react-
 import Animated from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { IconButton } from './IconButton';
 import { ScreenTitleTrace } from '../debug/UiTraceHost';
@@ -55,17 +57,19 @@ export function Screen({
   testID,
 }: ScreenProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  const localizedTitle = title ? translateText(language, title) : title;
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const hasHeader = !!title || !!onBack || !!actions;
   return (
     <SafeAreaView style={styles.root} edges={edges} testID={testID}>
-      {uiTraceOn() ? <ScreenTitleTrace title={title} /> : null}
+      {uiTraceOn() ? <ScreenTitleTrace title={localizedTitle} /> : null}
       {hasHeader ? (
         <View style={styles.header}>
-          {onBack ? <IconButton icon="back" onPress={onBack} accessibilityLabel="Go back" /> : null}
-          {title ? (
-            <Text style={[styles.title, !onBack && styles.titleNoBack]} numberOfLines={1} accessibilityRole="header" accessibilityLabel={titleAccessibilityLabel}>
-              {title}
+          {onBack ? <IconButton icon="back" onPress={onBack} accessibilityLabel={translateText(language, 'Go back')} /> : null}
+          {localizedTitle ? (
+            <Text style={[styles.title, !onBack && styles.titleNoBack]} numberOfLines={1} accessibilityRole="header" accessibilityLabel={titleAccessibilityLabel ? translateText(language, titleAccessibilityLabel) : undefined}>
+              {localizedTitle}
             </Text>
           ) : (
             // No title: the screen draws its own heading below (a detail screen's name), and an empty
