@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, alpha, radius, spacing, type, touch } from '../../constants/theme';
 import { PressableScale } from './PressableScale';
 
@@ -19,6 +21,8 @@ export interface ChipProps {
 
 export function Chip({ label, selected = false, onPress, count, disabled = false, testID, role = 'button', pressableRef }: ChipProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  const localizedLabel = translateText(language, label);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const hasCount = typeof count === 'number';
   return (
@@ -29,7 +33,7 @@ export function Chip({ label, selected = false, onPress, count, disabled = false
       disabled={disabled}
       testID={testID}
       accessibilityRole={role}
-      accessibilityLabel={hasCount ? `${label}, ${count}` : label}
+      accessibilityLabel={hasCount ? `${localizedLabel}, ${count}` : localizedLabel}
       accessibilityState={role === 'radio' ? { checked: selected, disabled } : { selected, disabled }}
       style={(pressed) => [
         styles.chip,
@@ -38,7 +42,7 @@ export function Chip({ label, selected = false, onPress, count, disabled = false
       ]}
     >
       <Text style={[styles.label, { color: colors.text }]}>
-        {label}
+        {localizedLabel}
       </Text>
       {hasCount ? (
         <View style={styles.count}>
