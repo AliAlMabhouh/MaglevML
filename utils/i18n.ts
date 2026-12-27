@@ -21,7 +21,17 @@ export type TranslationKey =
   | 'source' | 'sources' | 'torrent' | 'file' | 'files' | 'name' | 'size' | 'date'
   | 'progress' | 'speed' | 'status' | 'active' | 'finished' | 'completed' | 'failed' | 'paused' | 'queue'
   | 'notificationDownloadsTitle' | 'notificationSummaryTitle' | 'notificationSummaryBody' | 'notificationEachTitle' | 'notificationEachBody' | 'notificationBigTitle' | 'notificationBigBody' | 'notificationFinishedAlerts' | 'notificationFinishedAlertsBody' | 'notificationLiveProgress' | 'notificationLiveProgressBody' | 'notificationPreviewLabel' | 'notificationPauseAll' | 'notificationStopMaglev' | 'connectionRunning' | 'connectionCopy' | 'connectionAgain' | 'connectionBack'
-  | 'connectionCopied' | 'connectionCopyFailed' | 'connectionFailurePrefix';
+  | 'connectionCopied' | 'connectionCopyFailed' | 'connectionFailurePrefix'
+  | 'queueAdd'
+  | 'queueNotStarted'
+  | 'queueStartAll'
+  | 'feedsNoneTitle'
+  | 'feedsNoneBody'
+  | 'feedsNothingNewTitle'
+  | 'feedsNothingNewBody'
+  | 'newFeedSubtitle'
+  | 'feedAlreadyFollowed'
+  | 'feedInvalidUrl';
 
 export interface LanguageOption {
   code: LanguageCode;
@@ -103,6 +113,16 @@ const en: Record<TranslationKey, string> = {
   connectionCopied: "Copied the results",
   connectionCopyFailed: "Couldn't copy the results",
   connectionFailurePrefix: "The test didn't run: ",
+  queueAdd: "Add to queue",
+  queueNotStarted: "Not started",
+  queueStartAll: "Start all",
+  feedsNoneTitle: "No feeds yet",
+  feedsNoneBody: "Follow a feed to see new releases here.",
+  feedsNothingNewTitle: "Nothing new yet",
+  feedsNothingNewBody: "Pull down to check for new releases.",
+  newFeedSubtitle: "Paste the address of an RSS or Atom feed.",
+  feedAlreadyFollowed: "You already follow this feed.",
+  feedInvalidUrl: "Enter a web address that starts with http:// or https://.",
 };
 
 const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, string>>>> = {
@@ -1525,7 +1545,7 @@ export function isRtlLanguage(code: LanguageCode): boolean {
 }
 
 export function translate(code: LanguageCode, key: TranslationKey): string {
-  return messages[code]?.[key] ?? featureMessages[code]?.[key] ?? en[key];
+  return messages[code]?.[key] ?? featureMessages[code]?.[key] ?? workflowMessages[code]?.[key] ?? en[key];
 }
 
 
@@ -1548,7 +1568,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "إرسال الطلب نفسه بأربع طرق. قد يستغرق ذلك دقيقة.",
     connectionCopy: "نسخ",
     connectionAgain: "اختبار مرة أخرى",
-    connectionBack: "العودة إلى الملفات"
+    connectionBack: "العودة إلى الملفات",
     connectionCopied: "تم نسخ النتائج",
     connectionCopyFailed: "تعذر نسخ النتائج",
     connectionFailurePrefix: "لم يتم تشغيل الاختبار: ",
@@ -1571,7 +1591,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "Dieselbe Anfrage wird auf vier Arten gesendet. Das kann eine Minute dauern.",
     connectionCopy: "Kopieren",
     connectionAgain: "Erneut testen",
-    connectionBack: "Zurück zu den Dateien"
+    connectionBack: "Zurück zu den Dateien",
     connectionCopied: "Ergebnisse kopiert",
     connectionCopyFailed: "Ergebnisse konnten nicht kopiert werden",
     connectionFailurePrefix: "Der Test wurde nicht ausgeführt: ",
@@ -1594,7 +1614,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "Se envía la misma solicitud de cuatro formas. Puede tardar un minuto.",
     connectionCopy: "Copiar",
     connectionAgain: "Volver a probar",
-    connectionBack: "Volver a los archivos"
+    connectionBack: "Volver a los archivos",
     connectionCopied: "Resultados copiados",
     connectionCopyFailed: "No se pudieron copiar los resultados",
     connectionFailurePrefix: "La prueba no se ejecutó: ",
@@ -1617,7 +1637,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "همان درخواست به چهار روش ارسال می‌شود. ممکن است یک دقیقه طول بکشد.",
     connectionCopy: "کپی",
     connectionAgain: "آزمایش دوباره",
-    connectionBack: "بازگشت به فایل‌ها"
+    connectionBack: "بازگشت به فایل‌ها",
     connectionCopied: "نتایج کپی شد",
     connectionCopyFailed: "کپی نتایج انجام نشد",
     connectionFailurePrefix: "آزمایش اجرا نشد: ",
@@ -1640,7 +1660,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "La même requête est envoyée de quatre façons. Cela peut prendre une minute.",
     connectionCopy: "Copier",
     connectionAgain: "Tester à nouveau",
-    connectionBack: "Retour aux fichiers"
+    connectionBack: "Retour aux fichiers",
     connectionCopied: "Résultats copiés",
     connectionCopyFailed: "Impossible de copier les résultats",
     connectionFailurePrefix: "Le test n’a pas été exécuté : ",
@@ -1663,7 +1683,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "אותה בקשה נשלחת בארבע דרכים. זה עשוי לקחת דקה.",
     connectionCopy: "העתק",
     connectionAgain: "בדוק שוב",
-    connectionBack: "חזרה לקבצים"
+    connectionBack: "חזרה לקבצים",
     connectionCopied: "התוצאות הועתקו",
     connectionCopyFailed: "לא ניתן להעתיק את התוצאות",
     connectionFailurePrefix: "הבדיקה לא הופעלה: ",
@@ -1686,7 +1706,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "एक ही अनुरोध चार तरीकों से भेजा जा रहा है। इसमें एक मिनट लग सकता है।",
     connectionCopy: "कॉपी करें",
     connectionAgain: "फिर से जाँचें",
-    connectionBack: "फ़ाइलों पर वापस जाएँ"
+    connectionBack: "फ़ाइलों पर वापस जाएँ",
     connectionCopied: "परिणाम कॉपी किए गए",
     connectionCopyFailed: "परिणाम कॉपी नहीं हो सके",
     connectionFailurePrefix: "परीक्षण नहीं चला: ",
@@ -1709,7 +1729,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "Permintaan yang sama dikirim dengan empat cara. Ini dapat memakan waktu satu menit.",
     connectionCopy: "Salin",
     connectionAgain: "Uji lagi",
-    connectionBack: "Kembali ke file"
+    connectionBack: "Kembali ke file",
     connectionCopied: "Hasil disalin",
     connectionCopyFailed: "Hasil tidak dapat disalin",
     connectionFailurePrefix: "Tes tidak berjalan: ",
@@ -1732,7 +1752,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "La stessa richiesta viene inviata in quattro modi. Potrebbe volerci un minuto.",
     connectionCopy: "Copia",
     connectionAgain: "Prova di nuovo",
-    connectionBack: "Torna ai file"
+    connectionBack: "Torna ai file",
     connectionCopied: "Risultati copiati",
     connectionCopyFailed: "Impossibile copiare i risultati",
     connectionFailurePrefix: "Il test non è stato eseguito: ",
@@ -1755,7 +1775,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "同じリクエストを4つの方法で送信しています。1分ほどかかる場合があります。",
     connectionCopy: "コピー",
     connectionAgain: "もう一度テスト",
-    connectionBack: "ファイルに戻る"
+    connectionBack: "ファイルに戻る",
     connectionCopied: "結果をコピーしました",
     connectionCopyFailed: "結果をコピーできませんでした",
     connectionFailurePrefix: "テストを実行できませんでした: ",
@@ -1778,7 +1798,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "같은 요청을 네 가지 방식으로 보냅니다. 1분 정도 걸릴 수 있습니다.",
     connectionCopy: "복사",
     connectionAgain: "다시 테스트",
-    connectionBack: "파일로 돌아가기"
+    connectionBack: "파일로 돌아가기",
     connectionCopied: "결과를 복사했습니다",
     connectionCopyFailed: "결과를 복사하지 못했습니다",
     connectionFailurePrefix: "테스트가 실행되지 않았습니다: ",
@@ -1801,7 +1821,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "Dezelfde aanvraag wordt op vier manieren verzonden. Dit kan een minuut duren.",
     connectionCopy: "Kopiëren",
     connectionAgain: "Opnieuw testen",
-    connectionBack: "Terug naar bestanden"
+    connectionBack: "Terug naar bestanden",
     connectionCopied: "Resultaten gekopieerd",
     connectionCopyFailed: "Resultaten konden niet worden gekopieerd",
     connectionFailurePrefix: "De test is niet uitgevoerd: ",
@@ -1824,7 +1844,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "To samo żądanie jest wysyłane na cztery sposoby. Może to potrwać minutę.",
     connectionCopy: "Kopiuj",
     connectionAgain: "Testuj ponownie",
-    connectionBack: "Wróć do plików"
+    connectionBack: "Wróć do plików",
     connectionCopied: "Skopiowano wyniki",
     connectionCopyFailed: "Nie udało się skopiować wyników",
     connectionFailurePrefix: "Test nie został uruchomiony: ",
@@ -1847,7 +1867,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "A mesma solicitação é enviada de quatro maneiras. Isso pode levar um minuto.",
     connectionCopy: "Copiar",
     connectionAgain: "Testar novamente",
-    connectionBack: "Voltar aos arquivos"
+    connectionBack: "Voltar aos arquivos",
     connectionCopied: "Resultados copiados",
     connectionCopyFailed: "Não foi possível copiar os resultados",
     connectionFailurePrefix: "O teste não foi executado: ",
@@ -1870,7 +1890,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "Один и тот же запрос отправляется четырьмя способами. Это может занять минуту.",
     connectionCopy: "Копировать",
     connectionAgain: "Проверить ещё раз",
-    connectionBack: "Назад к файлам"
+    connectionBack: "Назад к файлам",
     connectionCopied: "Результаты скопированы",
     connectionCopyFailed: "Не удалось скопировать результаты",
     connectionFailurePrefix: "Тест не запущен: ",
@@ -1893,7 +1913,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "Aynı istek dört farklı şekilde gönderiliyor. Bu bir dakika sürebilir.",
     connectionCopy: "Kopyala",
     connectionAgain: "Yeniden test et",
-    connectionBack: "Dosyalara dön"
+    connectionBack: "Dosyalara dön",
     connectionCopied: "Sonuçlar kopyalandı",
     connectionCopyFailed: "Sonuçlar kopyalanamadı",
     connectionFailurePrefix: "Test çalıştırılamadı: ",
@@ -1916,7 +1936,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "Той самий запит надсилається чотирма способами. Це може тривати хвилину.",
     connectionCopy: "Копіювати",
     connectionAgain: "Перевірити ще раз",
-    connectionBack: "Назад до файлів"
+    connectionBack: "Назад до файлів",
     connectionCopied: "Результати скопійовано",
     connectionCopyFailed: "Не вдалося скопіювати результати",
     connectionFailurePrefix: "Тест не запущено: ",
@@ -1939,7 +1959,7 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "ایک ہی درخواست چار طریقوں سے بھیجی جا رہی ہے۔ اس میں ایک منٹ لگ سکتا ہے۔",
     connectionCopy: "کاپی کریں",
     connectionAgain: "دوبارہ جانچیں",
-    connectionBack: "فائلوں پر واپس جائیں"
+    connectionBack: "فائلوں پر واپس جائیں",
     connectionCopied: "نتائج کاپی ہو گئیں",
     connectionCopyFailed: "نتائج کاپی نہیں ہو سکیں",
     connectionFailurePrefix: "ٹیسٹ نہیں چل سکا: ",
@@ -1962,11 +1982,242 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionRunning: "同一请求通过四种方式发送，可能需要一分钟。",
     connectionCopy: "复制",
     connectionAgain: "重新测试",
-    connectionBack: "返回文件"
+    connectionBack: "返回文件",
     connectionCopied: "已复制结果",
     connectionCopyFailed: "无法复制结果",
     connectionFailurePrefix: "测试未运行：",
   }
+};
+
+const workflowMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, string>>>> = {
+  ar: {
+    queueAdd: "إضافة إلى قائمة الانتظار",
+    queueNotStarted: "لم يبدأ",
+    queueStartAll: "بدء الكل",
+    feedsNoneTitle: "لا توجد خلاصات بعد",
+    feedsNoneBody: "تابع خلاصة لرؤية الإصدارات الجديدة هنا.",
+    feedsNothingNewTitle: "لا جديد بعد",
+    feedsNothingNewBody: "اسحب للأسفل للتحقق من الإصدارات الجديدة.",
+    newFeedSubtitle: "الصق عنوان خلاصة RSS أو Atom.",
+    feedAlreadyFollowed: "أنت تتابع هذه الخلاصة بالفعل.",
+    feedInvalidUrl: "أدخل عنوان ويب يبدأ بـ http:// أو https://.",
+  },
+  de: {
+    queueAdd: "Zur Warteschlange hinzufügen",
+    queueNotStarted: "Nicht gestartet",
+    queueStartAll: "Alle starten",
+    feedsNoneTitle: "Noch keine Feeds",
+    feedsNoneBody: "Folge einem Feed, um neue Veröffentlichungen hier zu sehen.",
+    feedsNothingNewTitle: "Noch nichts Neues",
+    feedsNothingNewBody: "Zum Prüfen neuer Veröffentlichungen nach unten ziehen.",
+    newFeedSubtitle: "Adresse eines RSS- oder Atom-Feeds einfügen.",
+    feedAlreadyFollowed: "Du folgst diesem Feed bereits.",
+    feedInvalidUrl: "Gib eine Webadresse ein, die mit http:// oder https:// beginnt.",
+  },
+  es: {
+    queueAdd: "Añadir a la cola",
+    queueNotStarted: "Sin iniciar",
+    queueStartAll: "Iniciar todo",
+    feedsNoneTitle: "Aún no hay fuentes",
+    feedsNoneBody: "Sigue una fuente para ver aquí las nuevas publicaciones.",
+    feedsNothingNewTitle: "Aún no hay novedades",
+    feedsNothingNewBody: "Desliza hacia abajo para buscar nuevas publicaciones.",
+    newFeedSubtitle: "Pega la dirección de un feed RSS o Atom.",
+    feedAlreadyFollowed: "Ya sigues este feed.",
+    feedInvalidUrl: "Introduce una dirección web que empiece por http:// o https://.",
+  },
+  fa: {
+    queueAdd: "افزودن به صف",
+    queueNotStarted: "شروع‌نشده",
+    queueStartAll: "شروع همه",
+    feedsNoneTitle: "هنوز فیدی نیست",
+    feedsNoneBody: "یک فید را دنبال کنید تا انتشارهای جدید را اینجا ببینید.",
+    feedsNothingNewTitle: "هنوز مورد جدیدی نیست",
+    feedsNothingNewBody: "برای بررسی انتشارهای جدید به پایین بکشید.",
+    newFeedSubtitle: "نشانی فید RSS یا Atom را جای‌گذاری کنید.",
+    feedAlreadyFollowed: "این فید را از قبل دنبال می‌کنید.",
+    feedInvalidUrl: "نشانی وبی وارد کنید که با http:// یا https:// شروع شود.",
+  },
+  fr: {
+    queueAdd: "Ajouter à la file",
+    queueNotStarted: "Non démarré",
+    queueStartAll: "Tout démarrer",
+    feedsNoneTitle: "Aucun flux pour le moment",
+    feedsNoneBody: "Suivez un flux pour voir les nouvelles publications ici.",
+    feedsNothingNewTitle: "Rien de nouveau",
+    feedsNothingNewBody: "Tirez vers le bas pour vérifier les nouvelles publications.",
+    newFeedSubtitle: "Collez l’adresse d’un flux RSS ou Atom.",
+    feedAlreadyFollowed: "Vous suivez déjà ce flux.",
+    feedInvalidUrl: "Saisissez une adresse Web commençant par http:// ou https://.",
+  },
+  he: {
+    queueAdd: "הוספה לתור",
+    queueNotStarted: "טרם התחיל",
+    queueStartAll: "התחל הכול",
+    feedsNoneTitle: "אין עדיין עדכונים",
+    feedsNoneBody: "עקבו אחר עדכון כדי לראות כאן פרסומים חדשים.",
+    feedsNothingNewTitle: "אין חדש עדיין",
+    feedsNothingNewBody: "משכו למטה כדי לבדוק פרסומים חדשים.",
+    newFeedSubtitle: "הדביקו כתובת של עדכון RSS או Atom.",
+    feedAlreadyFollowed: "כבר עוקבים אחר העדכון הזה.",
+    feedInvalidUrl: "יש להזין כתובת אינטרנט שמתחילה ב-http:// או ב-https://.",
+  },
+  hi: {
+    queueAdd: "कतार में जोड़ें",
+    queueNotStarted: "शुरू नहीं हुआ",
+    queueStartAll: "सभी शुरू करें",
+    feedsNoneTitle: "अभी कोई फ़ीड नहीं",
+    feedsNoneBody: "नई रिलीज़ यहाँ देखने के लिए किसी फ़ीड को फ़ॉलो करें।",
+    feedsNothingNewTitle: "अभी कुछ नया नहीं",
+    feedsNothingNewBody: "नई रिलीज़ जाँचने के लिए नीचे खींचें।",
+    newFeedSubtitle: "RSS या Atom फ़ीड का पता पेस्ट करें।",
+    feedAlreadyFollowed: "आप इस फ़ीड को पहले से फ़ॉलो कर रहे हैं।",
+    feedInvalidUrl: "ऐसा वेब पता दर्ज करें जो http:// या https:// से शुरू हो।",
+  },
+  id: {
+    queueAdd: "Tambahkan ke antrean",
+    queueNotStarted: "Belum dimulai",
+    queueStartAll: "Mulai semua",
+    feedsNoneTitle: "Belum ada feed",
+    feedsNoneBody: "Ikuti feed untuk melihat rilis baru di sini.",
+    feedsNothingNewTitle: "Belum ada yang baru",
+    feedsNothingNewBody: "Tarik ke bawah untuk memeriksa rilis baru.",
+    newFeedSubtitle: "Tempel alamat feed RSS atau Atom.",
+    feedAlreadyFollowed: "Anda sudah mengikuti feed ini.",
+    feedInvalidUrl: "Masukkan alamat web yang diawali http:// atau https://.",
+  },
+  it: {
+    queueAdd: "Aggiungi alla coda",
+    queueNotStarted: "Non avviato",
+    queueStartAll: "Avvia tutto",
+    feedsNoneTitle: "Ancora nessun feed",
+    feedsNoneBody: "Segui un feed per vedere qui le nuove pubblicazioni.",
+    feedsNothingNewTitle: "Ancora niente di nuovo",
+    feedsNothingNewBody: "Trascina verso il basso per controllare le nuove pubblicazioni.",
+    newFeedSubtitle: "Incolla l’indirizzo di un feed RSS o Atom.",
+    feedAlreadyFollowed: "Segui già questo feed.",
+    feedInvalidUrl: "Inserisci un indirizzo web che inizi con http:// o https://.",
+  },
+  ja: {
+    queueAdd: "キューに追加",
+    queueNotStarted: "未開始",
+    queueStartAll: "すべて開始",
+    feedsNoneTitle: "フィードはまだありません",
+    feedsNoneBody: "フィードをフォローすると、新着情報がここに表示されます。",
+    feedsNothingNewTitle: "新着情報はありません",
+    feedsNothingNewBody: "下に引いて新着情報を確認します。",
+    newFeedSubtitle: "RSS または Atom フィードのアドレスを貼り付けてください。",
+    feedAlreadyFollowed: "このフィードはすでにフォローしています。",
+    feedInvalidUrl: "http:// または https:// で始まるウェブアドレスを入力してください。",
+  },
+  ko: {
+    queueAdd: "대기열에 추가",
+    queueNotStarted: "시작 안 함",
+    queueStartAll: "모두 시작",
+    feedsNoneTitle: "아직 피드가 없습니다",
+    feedsNoneBody: "피드를 팔로우하면 새 릴리스가 여기에 표시됩니다.",
+    feedsNothingNewTitle: "새 항목이 없습니다",
+    feedsNothingNewBody: "아래로 당겨 새 릴리스를 확인하세요.",
+    newFeedSubtitle: "RSS 또는 Atom 피드 주소를 붙여넣으세요.",
+    feedAlreadyFollowed: "이미 이 피드를 팔로우하고 있습니다.",
+    feedInvalidUrl: "http:// 또는 https://로 시작하는 웹 주소를 입력하세요.",
+  },
+  nl: {
+    queueAdd: "Aan wachtrij toevoegen",
+    queueNotStarted: "Niet gestart",
+    queueStartAll: "Alles starten",
+    feedsNoneTitle: "Nog geen feeds",
+    feedsNoneBody: "Volg een feed om nieuwe releases hier te zien.",
+    feedsNothingNewTitle: "Nog niets nieuws",
+    feedsNothingNewBody: "Trek omlaag om nieuwe releases te controleren.",
+    newFeedSubtitle: "Plak het adres van een RSS- of Atom-feed.",
+    feedAlreadyFollowed: "Je volgt deze feed al.",
+    feedInvalidUrl: "Voer een webadres in dat begint met http:// of https://.",
+  },
+  pl: {
+    queueAdd: "Dodaj do kolejki",
+    queueNotStarted: "Nierozpoczęte",
+    queueStartAll: "Uruchom wszystko",
+    feedsNoneTitle: "Brak kanałów",
+    feedsNoneBody: "Obserwuj kanał, aby zobaczyć tutaj nowe wydania.",
+    feedsNothingNewTitle: "Na razie nic nowego",
+    feedsNothingNewBody: "Pociągnij w dół, aby sprawdzić nowe wydania.",
+    newFeedSubtitle: "Wklej adres kanału RSS lub Atom.",
+    feedAlreadyFollowed: "Obserwujesz już ten kanał.",
+    feedInvalidUrl: "Wpisz adres internetowy zaczynający się od http:// lub https://.",
+  },
+  pt: {
+    queueAdd: "Adicionar à fila",
+    queueNotStarted: "Não iniciado",
+    queueStartAll: "Iniciar tudo",
+    feedsNoneTitle: "Ainda não há feeds",
+    feedsNoneBody: "Siga um feed para ver novos lançamentos aqui.",
+    feedsNothingNewTitle: "Ainda não há novidades",
+    feedsNothingNewBody: "Puxe para baixo para verificar novos lançamentos.",
+    newFeedSubtitle: "Cole o endereço de um feed RSS ou Atom.",
+    feedAlreadyFollowed: "Você já segue este feed.",
+    feedInvalidUrl: "Insira um endereço da Web que comece com http:// ou https://.",
+  },
+  ru: {
+    queueAdd: "Добавить в очередь",
+    queueNotStarted: "Не начато",
+    queueStartAll: "Запустить все",
+    feedsNoneTitle: "Пока нет лент",
+    feedsNoneBody: "Подпишитесь на ленту, чтобы видеть здесь новые публикации.",
+    feedsNothingNewTitle: "Пока ничего нового",
+    feedsNothingNewBody: "Потяните вниз, чтобы проверить новые публикации.",
+    newFeedSubtitle: "Вставьте адрес RSS- или Atom-ленты.",
+    feedAlreadyFollowed: "Вы уже подписаны на эту ленту.",
+    feedInvalidUrl: "Введите веб-адрес, начинающийся с http:// или https://.",
+  },
+  tr: {
+    queueAdd: "Sıraya ekle",
+    queueNotStarted: "Başlatılmadı",
+    queueStartAll: "Tümünü başlat",
+    feedsNoneTitle: "Henüz akış yok",
+    feedsNoneBody: "Yeni yayınları burada görmek için bir akışı takip edin.",
+    feedsNothingNewTitle: "Henüz yeni bir şey yok",
+    feedsNothingNewBody: "Yeni yayınları kontrol etmek için aşağı çekin.",
+    newFeedSubtitle: "Bir RSS veya Atom akışının adresini yapıştırın.",
+    feedAlreadyFollowed: "Bu akışı zaten takip ediyorsunuz.",
+    feedInvalidUrl: "http:// veya https:// ile başlayan bir web adresi girin.",
+  },
+  uk: {
+    queueAdd: "Додати до черги",
+    queueNotStarted: "Не розпочато",
+    queueStartAll: "Запустити все",
+    feedsNoneTitle: "Стрічок поки немає",
+    feedsNoneBody: "Стежте за стрічкою, щоб бачити тут нові публікації.",
+    feedsNothingNewTitle: "Поки нічого нового",
+    feedsNothingNewBody: "Потягніть униз, щоб перевірити нові публікації.",
+    newFeedSubtitle: "Вставте адресу RSS- або Atom-стрічки.",
+    feedAlreadyFollowed: "Ви вже стежите за цією стрічкою.",
+    feedInvalidUrl: "Введіть вебадресу, що починається з http:// або https://.",
+  },
+  ur: {
+    queueAdd: "قطار میں شامل کریں",
+    queueNotStarted: "شروع نہیں ہوا",
+    queueStartAll: "سب شروع کریں",
+    feedsNoneTitle: "ابھی کوئی فیڈ نہیں",
+    feedsNoneBody: "نئی ریلیزز یہاں دیکھنے کے لیے کسی فیڈ کو فالو کریں۔",
+    feedsNothingNewTitle: "ابھی کچھ نیا نہیں",
+    feedsNothingNewBody: "نئی ریلیزز چیک کرنے کے لیے نیچے کھینچیں۔",
+    newFeedSubtitle: "RSS یا Atom فیڈ کا پتہ پیسٹ کریں۔",
+    feedAlreadyFollowed: "آپ پہلے ہی اس فیڈ کو فالو کر رہے ہیں۔",
+    feedInvalidUrl: "ایسا ویب پتہ درج کریں جو http:// یا https:// سے شروع ہو۔",
+  },
+  zh: {
+    queueAdd: "添加到队列",
+    queueNotStarted: "尚未开始",
+    queueStartAll: "全部开始",
+    feedsNoneTitle: "暂无订阅源",
+    feedsNoneBody: "关注一个订阅源，即可在此查看新发布内容。",
+    feedsNothingNewTitle: "暂无新内容",
+    feedsNothingNewBody: "下拉以检查是否有新发布内容。",
+    newFeedSubtitle: "粘贴 RSS 或 Atom 订阅源地址。",
+    feedAlreadyFollowed: "你已关注此订阅源。",
+    feedInvalidUrl: "请输入以 http:// 或 https:// 开头的网址。",
+  },
 };
 
 const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
@@ -2066,6 +2317,16 @@ const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
   "back to files": 'connectionBack',
   'copied the results': 'connectionCopied',
   "couldn't copy the results": 'connectionCopyFailed',
+  'add to queue': 'queueAdd',
+  'not started': 'queueNotStarted',
+  'start all': 'queueStartAll',
+  'no feeds yet': 'feedsNoneTitle',
+  'follow a feed to see new releases here.': 'feedsNoneBody',
+  'nothing new yet': 'feedsNothingNewTitle',
+  'pull down to check for new releases.': 'feedsNothingNewBody',
+  'paste the address of an rss or atom feed.': 'newFeedSubtitle',
+  'you already follow this feed.': 'feedAlreadyFollowed',
+  'enter a web address that starts with http:// or https://.': 'feedInvalidUrl',
 };
 
 export function translateText(code: LanguageCode, value: string): string {
