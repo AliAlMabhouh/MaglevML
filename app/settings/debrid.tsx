@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, } from 'react-native';
 import { Stack, useFocusEffect } from 'expo-router';
 import type { DebridAccount, DebridService } from 'maglev-engine';
 import { useSettings } from '../../context/SettingsContext';
