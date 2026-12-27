@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SettingsProvider, useSettings } from '../context/SettingsContext';
+import { LanguageProvider } from '../context/LanguageContext';
 import { ThemeProvider, useTheme } from '../context/ThemeContext';
 import { EngineProvider, useEngineStatus } from '../context/EngineContext';
 import NavigationBarSync from '../components/NavigationBarSync';
@@ -241,6 +242,7 @@ function AppNavigation() {
           <Stack.Screen name="settings/downloads" />
           <Stack.Screen name="settings/feeds" />
           <Stack.Screen name="settings/interface" />
+          <Stack.Screen name="settings/language" />
           <Stack.Screen name="settings/licenses" />
           <Stack.Screen name="settings/network" />
           <Stack.Screen name="settings/network-advanced" />
@@ -287,11 +289,13 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <SettingsProvider>
-          <ThemeProvider>
+          <LanguageProvider>
+            <ThemeProvider>
             <EngineProvider>
               <AppNavigation />
             </EngineProvider>
-          </ThemeProvider>
+            </ThemeProvider>
+          </LanguageProvider>
         </SettingsProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
