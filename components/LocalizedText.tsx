@@ -11,12 +11,16 @@ export const LocalizedText = forwardRef<NativeText, TextProps>(function Localize
   { children, accessibilityLabel, accessibilityHint, ...props },
   ref,
 ) {
-  const { language } = useLanguage();
+  const { language, isRTL } = useLanguage();
   const localizedChildren = typeof children === 'string' ? translateText(language, children) : children;
+  const directionStyle = typeof children === 'string' && localizedChildren !== children
+    ? { writingDirection: isRTL ? 'rtl' as const : 'ltr' as const }
+    : undefined;
   return (
     <NativeText
       ref={ref}
       {...props}
+      style={directionStyle ? [props.style, directionStyle] : props.style}
       accessibilityLabel={accessibilityLabel ? translateText(language, accessibilityLabel) : accessibilityLabel}
       accessibilityHint={accessibilityHint ? translateText(language, accessibilityHint) : accessibilityHint}
     >
