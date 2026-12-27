@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../LocalizedText';
 import React, { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { clearBrowserData, clearTabStates } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
 import { useEngineActions } from '../../context/EngineContext';
