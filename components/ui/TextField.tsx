@@ -1,6 +1,8 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, radius, selectionColor, spacing, touch, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { IconButton } from './IconButton';
@@ -86,6 +88,13 @@ export const TextField = forwardRef<TextFieldRef, TextFieldProps>(function TextF
   ref,
 ) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  label = label ? translateText(language, label) : label;
+  help = help ? translateText(language, help) : help;
+  error = error ? translateText(language, error) : error;
+  clearLabel = translateText(language, clearLabel);
+  placeholder = placeholder ? translateText(language, placeholder) : placeholder;
+  accessibilityLabel = accessibilityLabel ? translateText(language, accessibilityLabel) : label ?? accessibilityLabel;
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const inner = useRef<TextFieldRef>(null);
   useImperativeHandle(ref, () => inner.current as TextFieldRef);
