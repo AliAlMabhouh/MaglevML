@@ -99,6 +99,9 @@ const en: Record<TranslationKey, string> = {
   connectionCopy: "Copy",
   connectionAgain: "Test again",
   connectionBack: "Back to files",
+  connectionCopied: "Copied the results",
+  connectionCopyFailed: "Couldn't copy the results",
+  connectionFailurePrefix: "The test didn't run: ",
 };
 
 const messages: Partial<Record<LanguageCode, Partial<Record<TranslationKey, string>>>> = {
@@ -1545,6 +1548,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "نسخ",
     connectionAgain: "اختبار مرة أخرى",
     connectionBack: "العودة إلى الملفات"
+    connectionCopied: "تم نسخ النتائج",
+    connectionCopyFailed: "تعذر نسخ النتائج",
+    connectionFailurePrefix: "لم يتم تشغيل الاختبار: ",
   },
   de: {
     notificationDownloadsTitle: "Download-Benachrichtigungen",
@@ -1565,6 +1571,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Kopieren",
     connectionAgain: "Erneut testen",
     connectionBack: "Zurück zu den Dateien"
+    connectionCopied: "Ergebnisse kopiert",
+    connectionCopyFailed: "Ergebnisse konnten nicht kopiert werden",
+    connectionFailurePrefix: "Der Test wurde nicht ausgeführt: ",
   },
   es: {
     notificationDownloadsTitle: "Notificaciones de descargas",
@@ -1585,6 +1594,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Copiar",
     connectionAgain: "Volver a probar",
     connectionBack: "Volver a los archivos"
+    connectionCopied: "Resultados copiados",
+    connectionCopyFailed: "No se pudieron copiar los resultados",
+    connectionFailurePrefix: "La prueba no se ejecutó: ",
   },
   fa: {
     notificationDownloadsTitle: "اعلان‌های دانلود",
@@ -1605,6 +1617,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "کپی",
     connectionAgain: "آزمایش دوباره",
     connectionBack: "بازگشت به فایل‌ها"
+    connectionCopied: "نتایج کپی شد",
+    connectionCopyFailed: "کپی نتایج انجام نشد",
+    connectionFailurePrefix: "آزمایش اجرا نشد: ",
   },
   fr: {
     notificationDownloadsTitle: "Notifications de téléchargement",
@@ -1625,6 +1640,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Copier",
     connectionAgain: "Tester à nouveau",
     connectionBack: "Retour aux fichiers"
+    connectionCopied: "Résultats copiés",
+    connectionCopyFailed: "Impossible de copier les résultats",
+    connectionFailurePrefix: "Le test n’a pas été exécuté : ",
   },
   he: {
     notificationDownloadsTitle: "התראות הורדה",
@@ -1645,6 +1663,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "העתק",
     connectionAgain: "בדוק שוב",
     connectionBack: "חזרה לקבצים"
+    connectionCopied: "התוצאות הועתקו",
+    connectionCopyFailed: "לא ניתן להעתיק את התוצאות",
+    connectionFailurePrefix: "הבדיקה לא הופעלה: ",
   },
   hi: {
     notificationDownloadsTitle: "डाउनलोड सूचनाएँ",
@@ -1665,6 +1686,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "कॉपी करें",
     connectionAgain: "फिर से जाँचें",
     connectionBack: "फ़ाइलों पर वापस जाएँ"
+    connectionCopied: "परिणाम कॉपी किए गए",
+    connectionCopyFailed: "परिणाम कॉपी नहीं हो सके",
+    connectionFailurePrefix: "परीक्षण नहीं चला: ",
   },
   id: {
     notificationDownloadsTitle: "Notifikasi unduhan",
@@ -1685,6 +1709,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Salin",
     connectionAgain: "Uji lagi",
     connectionBack: "Kembali ke file"
+    connectionCopied: "Hasil disalin",
+    connectionCopyFailed: "Hasil tidak dapat disalin",
+    connectionFailurePrefix: "Tes tidak berjalan: ",
   },
   it: {
     notificationDownloadsTitle: "Notifiche dei download",
@@ -1705,6 +1732,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Copia",
     connectionAgain: "Prova di nuovo",
     connectionBack: "Torna ai file"
+    connectionCopied: "Risultati copiati",
+    connectionCopyFailed: "Impossibile copiare i risultati",
+    connectionFailurePrefix: "Il test non è stato eseguito: ",
   },
   ja: {
     notificationDownloadsTitle: "ダウンロード通知",
@@ -1725,6 +1755,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "コピー",
     connectionAgain: "もう一度テスト",
     connectionBack: "ファイルに戻る"
+    connectionCopied: "結果をコピーしました",
+    connectionCopyFailed: "結果をコピーできませんでした",
+    connectionFailurePrefix: "テストを実行できませんでした: ",
   },
   ko: {
     notificationDownloadsTitle: "다운로드 알림",
@@ -1745,6 +1778,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "복사",
     connectionAgain: "다시 테스트",
     connectionBack: "파일로 돌아가기"
+    connectionCopied: "결과를 복사했습니다",
+    connectionCopyFailed: "결과를 복사하지 못했습니다",
+    connectionFailurePrefix: "테스트가 실행되지 않았습니다: ",
   },
   nl: {
     notificationDownloadsTitle: "Downloadmeldingen",
@@ -1765,6 +1801,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Kopiëren",
     connectionAgain: "Opnieuw testen",
     connectionBack: "Terug naar bestanden"
+    connectionCopied: "Resultaten gekopieerd",
+    connectionCopyFailed: "Resultaten konden niet worden gekopieerd",
+    connectionFailurePrefix: "De test is niet uitgevoerd: ",
   },
   pl: {
     notificationDownloadsTitle: "Powiadomienia o pobieraniu",
@@ -1785,6 +1824,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Kopiuj",
     connectionAgain: "Testuj ponownie",
     connectionBack: "Wróć do plików"
+    connectionCopied: "Skopiowano wyniki",
+    connectionCopyFailed: "Nie udało się skopiować wyników",
+    connectionFailurePrefix: "Test nie został uruchomiony: ",
   },
   pt: {
     notificationDownloadsTitle: "Notificações de downloads",
@@ -1805,6 +1847,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Copiar",
     connectionAgain: "Testar novamente",
     connectionBack: "Voltar aos arquivos"
+    connectionCopied: "Resultados copiados",
+    connectionCopyFailed: "Não foi possível copiar os resultados",
+    connectionFailurePrefix: "O teste não foi executado: ",
   },
   ru: {
     notificationDownloadsTitle: "Уведомления о загрузках",
@@ -1825,6 +1870,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Копировать",
     connectionAgain: "Проверить ещё раз",
     connectionBack: "Назад к файлам"
+    connectionCopied: "Результаты скопированы",
+    connectionCopyFailed: "Не удалось скопировать результаты",
+    connectionFailurePrefix: "Тест не запущен: ",
   },
   tr: {
     notificationDownloadsTitle: "İndirme bildirimleri",
@@ -1845,6 +1893,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Kopyala",
     connectionAgain: "Yeniden test et",
     connectionBack: "Dosyalara dön"
+    connectionCopied: "Sonuçlar kopyalandı",
+    connectionCopyFailed: "Sonuçlar kopyalanamadı",
+    connectionFailurePrefix: "Test çalıştırılamadı: ",
   },
   uk: {
     notificationDownloadsTitle: "Сповіщення про завантаження",
@@ -1865,6 +1916,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "Копіювати",
     connectionAgain: "Перевірити ще раз",
     connectionBack: "Назад до файлів"
+    connectionCopied: "Результати скопійовано",
+    connectionCopyFailed: "Не вдалося скопіювати результати",
+    connectionFailurePrefix: "Тест не запущено: ",
   },
   ur: {
     notificationDownloadsTitle: "ڈاؤن لوڈ کی اطلاعات",
@@ -1885,6 +1939,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "کاپی کریں",
     connectionAgain: "دوبارہ جانچیں",
     connectionBack: "فائلوں پر واپس جائیں"
+    connectionCopied: "نتائج کاپی ہو گئیں",
+    connectionCopyFailed: "نتائج کاپی نہیں ہو سکیں",
+    connectionFailurePrefix: "ٹیسٹ نہیں چل سکا: ",
   },
   zh: {
     notificationDownloadsTitle: "下载通知",
@@ -1905,6 +1962,9 @@ const featureMessages: Partial<Record<LanguageCode, Partial<Record<TranslationKe
     connectionCopy: "复制",
     connectionAgain: "重新测试",
     connectionBack: "返回文件"
+    connectionCopied: "已复制结果",
+    connectionCopyFailed: "无法复制结果",
+    connectionFailurePrefix: "测试未运行：",
   }
 };
 
@@ -2003,6 +2063,8 @@ const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
   "sending the same request four ways. this can take a minute.": 'connectionRunning',
   "test again": 'connectionAgain',
   "back to files": 'connectionBack',
+  'copied the results': 'connectionCopied',
+  "couldn't copy the results": 'connectionCopyFailed',
 };
 
 export function translateText(code: LanguageCode, value: string): string {
