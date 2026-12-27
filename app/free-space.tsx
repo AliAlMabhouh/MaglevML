@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../components/LocalizedText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import type { FreeSpace } from 'maglev-engine';
 import { useTheme } from '../context/ThemeContext';
