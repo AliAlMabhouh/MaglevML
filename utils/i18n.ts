@@ -20,7 +20,8 @@ export type TranslationKey =
   | 'results' | 'result' | 'searchDisclaimer' | 'moreResults' | 'feedItemsStay'
   | 'source' | 'sources' | 'torrent' | 'file' | 'files' | 'name' | 'size' | 'date'
   | 'progress' | 'speed' | 'status' | 'active' | 'finished' | 'completed' | 'failed' | 'paused' | 'queue'
-  | 'notificationDownloadsTitle' | 'notificationSummaryTitle' | 'notificationSummaryBody' | 'notificationEachTitle' | 'notificationEachBody' | 'notificationBigTitle' | 'notificationBigBody' | 'notificationFinishedAlerts' | 'notificationFinishedAlertsBody' | 'notificationLiveProgress' | 'notificationLiveProgressBody' | 'notificationPreviewLabel' | 'notificationPauseAll' | 'notificationStopMaglev' | 'connectionRunning' | 'connectionCopy' | 'connectionAgain' | 'connectionBack';
+  | 'notificationDownloadsTitle' | 'notificationSummaryTitle' | 'notificationSummaryBody' | 'notificationEachTitle' | 'notificationEachBody' | 'notificationBigTitle' | 'notificationBigBody' | 'notificationFinishedAlerts' | 'notificationFinishedAlertsBody' | 'notificationLiveProgress' | 'notificationLiveProgressBody' | 'notificationPreviewLabel' | 'notificationPauseAll' | 'notificationStopMaglev' | 'connectionRunning' | 'connectionCopy' | 'connectionAgain' | 'connectionBack'
+  | 'connectionCopied' | 'connectionCopyFailed' | 'connectionFailurePrefix';
 
 export interface LanguageOption {
   code: LanguageCode;
