@@ -1,0 +1,35 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const i18n = read('utils/i18n.ts');
+const provider = read('context/LanguageContext.tsx');
+const manifest = read('app.json');
+
+const codes = [...i18n.matchAll(/\{ code: '([a-z]+)'/g)].map((match) => match[1]);
+const expected = ['en', 'ar', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'tr', 'uk', 'ur', 'zh'];
+if (JSON.stringify(codes) !== JSON.stringify(expected)) throw new Error('Language list is incomplete or out of order');
+for (const code of expected.filter((code) => code !== 'en')) {
+  if (!new RegExp('^  ' + code + ': \\{', 'm').test(i18n)) throw new Error('Missing translation catalog for ' + code);
+}
+for (const code of ['ar', 'fa', 'he', 'ur']) {
+  if (!new RegExp("code: '" + code + "', name: '[^']+', nativeName: '[^']+', rtl: true").test(i18n)) {
+    throw new Error('RTL metadata missing for ' + code);
+  }
+}
+for (const phrase of ['translateText', 'languageForPreference', 'isRtlLanguage', 'readLanguagePreference', 'saveLanguagePreference']) {
+  if (!i18n.includes(phrase)) throw new Error('Missing localization API: ' + phrase);
+}
+if (!provider.includes('I18nManager.allowRTL(true)') || !provider.includes('I18nManager.forceRTL')) {
+  throw new Error('Native RTL configuration is missing');
+}
+if (!manifest.includes('"supportsRTL": true')) throw new Error('Android supportsRTL must be enabled');
+for (const file of [
+  'components/ui/Button.tsx', 'components/ui/Screen.tsx', 'components/ui/ListRow.tsx',
+  'components/ui/SectionHeader.tsx', 'components/ui/Chip.tsx', 'components/ui/EmptyBlock.tsx',
+  'components/ui/Sheet.tsx', 'components/ui/Banner.tsx', 'components/ui/TextField.tsx',
+  'components/ui/SegmentedControl.tsx', 'components/ui/IconButton.tsx',
+]) {
+  if (!read(file).includes('translateText')) throw new Error('Shared UI is not localized: ' + file);
+}
+console.log('i18n contract passed: 20 languages, RTL metadata, persistence, and shared UI localization');
