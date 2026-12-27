@@ -1,6 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, radius, type, touch } from '../../constants/theme';
 import { PixelIcon, type PixelIconName } from '../PixelIcon';
 import { PressableScale } from './PressableScale';
@@ -35,6 +37,7 @@ export function SegmentedControl<T extends string>({
   testID,
 }: SegmentedControlProps<T>) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { fontScale } = useWindowDimensions();
   // Side by side while every label fits its segment; one full-width row per option once any label would wrap.
@@ -67,7 +70,7 @@ export function SegmentedControl<T extends string>({
               onTextLayout={stack ? undefined : (e) => e.nativeEvent.lines.length > 1 && wrap()}
               onLayout={stack ? undefined : (e) => e.nativeEvent.layout.height > type.size.md * fontScale * 1.9 && wrap()}
             >
-              {o.label}
+              {translateText(language, o.label)}
             </Text>
           </>
         );
