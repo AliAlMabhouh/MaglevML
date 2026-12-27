@@ -1,9 +1,10 @@
+import { LocalizedText as Text } from '../components/LocalizedText';
 /**
  * Stats: a range (Week, Month, Year or All), six sections under one sticky bar, and the Privacy and year ticket sheets.
  * Every figure comes from one `store.slice(range)` read of the local stats tables; nothing leaves the phone.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, ScrollViewInstance, StyleSheet, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
