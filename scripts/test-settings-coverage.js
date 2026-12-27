@@ -52,6 +52,8 @@ const ALLOW = {
   "browser-privacy: copy.ranges[r]": "time ranges inside the Clear data sheet",
   "storage: folders[id]": "seven configurable type folder rows under Type folders, indexed by 'Type folders'",
   "subtitles: osStatus.title": "always-visible Add OpenSubtitles / OpenSubtitles row wrapped in FocusAnchor('OpenSubtitles')",
+  "language: t('systemDefault')": "fixed system-language option in the language picker",
+  "language: item.nativeName": "one row per supported language in the language picker",
 };
 // Row component props that hold a user-facing label.
 const LABEL_PROP = { ListRow: "title", ChipGroup: "label", SliderSetting: "label" };
