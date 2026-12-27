@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useRef, useState } from 'react';
-import { Text } from 'react-native';
+import { } from 'react-native';
 import { Stack } from 'expo-router';
 import { historyCopy } from '../../constants/copy';
 import { haptic } from '../../constants/haptics';
