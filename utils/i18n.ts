@@ -385,6 +385,32 @@ export function translate(code: LanguageCode, key: TranslationKey): string {
   return messages[code]?.[key] ?? en[key];
 }
 
+
+const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
+  'transfers': 'transfers', 'downloads': 'transfers', 'search': 'search',
+  'feeds': 'feeds', 'settings': 'settings', 'assistant': 'assistant',
+  'browser': 'browser', 'app': 'app', 'general': 'general',
+  'finding things': 'findingThings', 'network and power': 'networkPower',
+  'appearance': 'appearance', 'notifications': 'notifications',
+  'backup and restore': 'backupRestore', 'backup & restore': 'backupRestore',
+  'search sources': 'searchSources', 'auto-download': 'autoDownload',
+  'auto download': 'autoDownload', 'subtitles': 'subtitles',
+  'adding and finishing': 'addingFinishing', 'speed and sharing': 'speedSharing',
+  'video sites': 'videoSites', 'scheduling': 'scheduling', 'network': 'network',
+  'power': 'power', 'about': 'about', 'about maglev': 'about',
+  'updates': 'updates', 'tips': 'tips', 'stats': 'stats', 'statistics': 'stats',
+  'language': 'language', 'follow device language': 'systemDefault',
+  'use device language': 'systemDefault', 'system default': 'systemDefault',
+  'on': 'on', 'enabled': 'on', 'off': 'off', 'disabled': 'off',
+  'unlimited': 'unlimited', 'charging only': 'chargingOnly', 'wi-fi only': 'wifiOnly',
+  'wifi only': 'wifiOnly',
+};
+
+export function translateText(code: LanguageCode, value: string): string {
+  const key = COMMON_LABEL_KEYS[value.trim().toLowerCase()];
+  return key ? translate(code, key) : value;
+}
+
 export function getLanguageOption(code: LanguageCode): LanguageOption {
   return LANGUAGES.find((item) => item.code === code) ?? LANGUAGES[0];
 }
