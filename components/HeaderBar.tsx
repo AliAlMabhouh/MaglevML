@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AppState, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
+import { translateText } from '../utils/i18n';
 import { ThemeColors, spacing, type } from '../constants/theme';
 import { IconButton } from './ui';
 import { MaglevMark } from './brand/MaglevMark';
@@ -65,13 +67,14 @@ export interface HeaderBarProps {
 
 export function HeaderBar({ actions, selection, cruising = false }: HeaderBarProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const dash = useCruiseBurst(cruising);
 
   if (selection) {
     return (
       <View style={styles.bar}>
-        <IconButton icon="close" accessibilityLabel="Exit selection" onPress={selection.onClose} />
+        <IconButton icon="close" accessibilityLabel={translateText(language, 'Exit selection')} onPress={selection.onClose} />
         <Text style={styles.selectedText} accessibilityLiveRegion="polite">
           {`${selection.count} selected`}
         </Text>
