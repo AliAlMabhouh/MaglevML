@@ -4,6 +4,8 @@ import { Button } from '../ui/index';
 import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { queueCopy } from '../../constants/copy';
+import { useLanguage } from '../../context/LanguageContext';
+import { translate } from '../../utils/i18n';
 
 interface NotStartedHeaderProps {
   count: number;
@@ -19,13 +21,14 @@ interface NotStartedHeaderProps {
  */
 export const NotStartedHeader = memo(function NotStartedHeader({ count, canStart, busy, onStartAll }: NotStartedHeaderProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
     <View style={styles.row}>
       <Text style={styles.title} accessibilityRole="header">
-        {queueCopy.groupTitle(count)}
+        {`${translate(language, 'queueNotStarted')} · ${count}`}
       </Text>
-      {canStart ? <Button label={queueCopy.startAll} icon="play" variant="secondary" disabled={busy} onPress={onStartAll} accessibilityLabel={queueCopy.startAllLabel(count)} /> : null}
+      {canStart ? <Button label={queueCopy.startAll} icon="play" variant="secondary" disabled={busy} onPress={onStartAll} accessibilityLabel={translate(language, 'queueStartAll')} /> : null}
     </View>
   );
 });
