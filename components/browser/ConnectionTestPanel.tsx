@@ -4,6 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { getCookies, type FoundItem } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translate, translateText } from '../../utils/i18n';
 import { useEngineActions } from '../../context/EngineContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { haptic } from '../../constants/haptics';
@@ -19,6 +21,7 @@ import { buildDownloadHeaders } from './downloadHeaders';
  */
 export function ConnectionTestPanel({ item, userAgent, onBack }: { item: FoundItem; userAgent: string; onBack: () => void }) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { showNotice } = useEngineActions();
   const [result, setResult] = useState<ConnResult | null>(null);
@@ -46,10 +49,10 @@ export function ConnectionTestPanel({ item, userAgent, onBack }: { item: FoundIt
     try {
       await Clipboard.setStringAsync(reportText(result.report));
       haptic('done');
-      showNotice({ message: copy.copied }, 2500);
+      showNotice({ message: translateText(language, copy.copied) }, 2500);
     } catch {
       haptic('fail');
-      showNotice({ message: copy.copyFailed });
+      showNotice({ message: translateText(language, copy.copyFailed) });
     }
   };
 
@@ -66,7 +69,7 @@ export function ConnectionTestPanel({ item, userAgent, onBack }: { item: FoundIt
         </Text>
       ) : !result.ok ? (
         <Text style={[styles.note, { color: colors.danger }]} accessibilityLiveRegion="polite">
-          {copy.failed(result.message)}
+          {translate(language, 'connectionFailurePrefix')}{result.message}
         </Text>
       ) : (
         <View accessibilityLiveRegion="polite">
