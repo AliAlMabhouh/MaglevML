@@ -35,7 +35,7 @@ for (const file of [
   'components/feeds/RuleEditorSheet.tsx', 'components/search/CloudflareSolverSheet.tsx',
   'components/assistant/CapabilitiesSheet.tsx', 'components/assistant/JargonSheet.tsx',
   'components/assistant/Questionnaire.tsx', 'components/browser/ConnectionTestPanel.tsx',
-  'components/settings/NotificationPreview.tsx',
+  'components/settings/NotificationPreview.tsx', 'components/transfers/StatusLine.tsx',
 ]) {
   const source = read(file);
   if (!source.includes('translateText') && !source.includes('LocalizedText as Text')) throw new Error('Shared UI is not localized: ' + file);
