@@ -5,6 +5,8 @@ import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withSpring
 import { scheduleOnRN } from 'react-native-worklets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, backdropOpacity, motion, radius, sheetDragOffset, shouldDismissSheet, spacing, type } from '../../constants/theme';
 import { useMotion } from './useMotion';
 import { useKeyboardInset } from '../assistant/useKeyboardInset';
@@ -109,6 +111,9 @@ function SheetContent({
   onUnmounted,
 }: SheetProps & { onUnmounted: () => void }) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  title = translateText(language, title);
+  subtitle = subtitle ? translateText(language, subtitle) : subtitle;
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
