@@ -12,6 +12,7 @@ import { visibleTabs, type TabId } from '../../components/tabs/tabPrefs';
 import { useTabPrefs } from '../../components/tabs/tabPrefsStore';
 import { PRESS_SINK, animateTo, useReduceMotion } from '../../components/motion';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useAssistantPrefs } from '../../utils/prefs/assistantApp';
 import { ThemeColors, fontFamily, motion, spacing, type, withAlpha } from '../../constants/theme';
 import { badgeLabel, useFeedsNewCount } from '../../utils/feeds';
@@ -136,6 +137,7 @@ function TabButton({
 }
 
 export default function TabLayout() {
+  const { t } = useLanguage();
   const tabBarStyle = useTabBarStyle();
 
   const assistant = useAssistantPrefs();
@@ -168,12 +170,12 @@ export default function TabLayout() {
   // is off, or the Assistant while Settings > Assistant is off, has href null and no button.
   const shown = visibleTabs(prefs, { assistantEnabled: assistant.enabled });
   const screens: Record<TabId, React.ReactElement> = {
-    index: tab('index', 'Transfers', 'tab-transfers', !shown.includes('index')),
-    search: tab('search', 'Search', 'tab-search', !shown.includes('search')),
-    feeds: tab('feeds', 'Feeds', 'tab-feeds', !shown.includes('feeds'), true, feedsNew),
-    settings: tab('settings', 'Settings', 'tab-settings', !shown.includes('settings'), true),
-    assistant: tab('assistant', 'Assistant', 'tab-assistant', !shown.includes('assistant'), false, 0, unseenReply),
-    browse: tab('browse', 'Browser', 'tab-browse', !shown.includes('browse')),
+    index: tab('index', t('transfers'), 'tab-transfers', !shown.includes('index')),
+    search: tab('search', t('search'), 'tab-search', !shown.includes('search')),
+    feeds: tab('feeds', t('feeds'), 'tab-feeds', !shown.includes('feeds'), true, feedsNew),
+    settings: tab('settings', t('settings'), 'tab-settings', !shown.includes('settings'), true),
+    assistant: tab('assistant', t('assistant'), 'tab-assistant', !shown.includes('assistant'), false, 0, unseenReply),
+    browse: tab('browse', t('browser'), 'tab-browse', !shown.includes('browse')),
   };
 
   // If the tab being shown is turned off, go to Transfers. Only a change of the bar triggers this,
