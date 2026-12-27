@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
+import { translateText } from '../utils/i18n';
 import { alpha, spacing } from '../constants/theme';
 import { Chip } from './ui';
 import { FILTERS, TransferFilter } from './transfers/model';
@@ -20,6 +22,7 @@ export function FilterPills({ value, counts, onChange }: FilterPillsProps) {
     [value, counts, onChange],
   );
   const { colors } = useTheme();
+  const { language } = useLanguage();
   // A fade on the right edge says there are more pills until the row is scrolled to its end.
   const [atEnd, setAtEnd] = useState(false);
   return (
@@ -27,7 +30,7 @@ export function FilterPills({ value, counts, onChange }: FilterPillsProps) {
       <ScrollView
         horizontal
         accessibilityRole="radiogroup"
-        accessibilityLabel="Filter"
+        accessibilityLabel={translateText(language, 'Filter')}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.row}
         style={styles.scroll}
