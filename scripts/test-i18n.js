@@ -37,7 +37,8 @@ for (const file of [
   'components/assistant/Questionnaire.tsx', 'components/browser/ConnectionTestPanel.tsx',
   'components/settings/NotificationPreview.tsx',
 ]) {
-  if (!read(file).includes('translateText')) throw new Error('Shared UI is not localized: ' + file);
+  const source = read(file);
+  if (!source.includes('translateText') && !source.includes('LocalizedText as Text')) throw new Error('Shared UI is not localized: ' + file);
 }
 for (const file of ['app/(tabs)/search.tsx', 'app/(tabs)/feeds.tsx', 'app/(tabs)/index.tsx']) {
   if (!read(file).includes('LocalizedText as Text')) throw new Error('Localized text wrapper is missing: ' + file);
@@ -47,8 +48,9 @@ const workflowCatalog = i18n.slice(i18n.indexOf('const workflowMessages:'));
 for (const code of expected.filter((code) => code !== 'en')) {
   const start = workflowCatalog.indexOf('  ' + code + ': {');
   const end = workflowCatalog.indexOf('\n  },', start);
-  if (start < 0 || end < 0) throw new Error('Missing workflow translations for ' + code);
-  const localeBlock = workflowCatalog.slice(start, end);
+  const finalEnd = end < 0 ? workflowCatalog.indexOf('\n  }\n};', start) : end;
+  if (start < 0 || finalEnd < 0) throw new Error('Missing workflow translations for ' + code);
+  const localeBlock = workflowCatalog.slice(start, finalEnd);
   for (const key of workflowKeys) if (!localeBlock.includes(key + ':')) throw new Error('Missing ' + key + ' translation for ' + code);
 }
 const featureKeys = ['notificationDownloadsTitle', 'notificationSummaryTitle', 'notificationSummaryBody', 'notificationEachTitle', 'notificationEachBody', 'notificationBigTitle', 'notificationBigBody', 'notificationFinishedAlerts', 'notificationFinishedAlertsBody', 'notificationLiveProgress', 'notificationLiveProgressBody', 'notificationPreviewLabel', 'notificationPauseAll', 'notificationStopMaglev', 'connectionRunning', 'connectionCopy', 'connectionAgain', 'connectionBack', 'connectionCopied', 'connectionCopyFailed', 'connectionFailurePrefix'];
