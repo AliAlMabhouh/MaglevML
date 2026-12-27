@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, radius, spacing, type, touch } from '../../constants/theme';
 import { FocusAnchor, sectionKey } from '../settings/settingsFocus';
 import { useFocusRing } from './useFocusRing';
@@ -15,6 +17,9 @@ export interface SectionHeaderProps {
 
 export function SectionHeader({ title, actionLabel, onAction, trailing }: SectionHeaderProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  title = translateText(language, title);
+  actionLabel = actionLabel ? translateText(language, actionLabel) : actionLabel;
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { focusStyle, onFocus, onBlur } = useFocusRing({ borderRadius: radius.sm });
   return (
