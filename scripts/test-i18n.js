@@ -46,5 +46,16 @@ const featureKeys = ['notificationDownloadsTitle', 'notificationSummaryTitle', '
 for (const key of featureKeys) {
   if (!i18n.includes(key)) throw new Error('Missing feature translation key: ' + key);
 }
+const featureCatalog = i18n.slice(i18n.indexOf('const featureMessages:'));
+for (const code of expected.filter((code) => code !== 'en')) {
+  const start = featureCatalog.indexOf('  ' + code + ': {');
+  const end = featureCatalog.indexOf('\n  },', start);
+  const finalEnd = end < 0 ? featureCatalog.indexOf('\n  }\n};', start) : end;
+  if (start < 0 || finalEnd < 0) throw new Error('Missing feature translations for ' + code);
+  const localeBlock = featureCatalog.slice(start, finalEnd);
+  for (const key of featureKeys) {
+    if (!localeBlock.includes(key + ':')) throw new Error('Missing ' + key + ' translation for ' + code);
+  }
+}
 if (!read('components/settings/NotificationPreview.tsx').includes('LocalizedText as Text')) throw new Error('Notification preview is not localized');
 console.log('i18n contract passed: 20 languages, RTL metadata, persistence, and shared UI localization');
