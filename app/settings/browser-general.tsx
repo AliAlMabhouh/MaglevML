@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Stack, useFocusEffect } from 'expo-router';
 import { openLinksState, setOpenLinks } from 'maglev-engine';
 import { textSizeCopy, browserTabs } from '../../constants/copy';
