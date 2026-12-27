@@ -43,6 +43,14 @@ const e = (
 });
 
 const ALL_SETTINGS: SettingEntry[] = [
+  e(
+    "app-language",
+    "Language",
+    "language",
+    "Language",
+    ["language", "locale", "display language", "translation", "rtl", "right to left", "left to right", "arabic", "persian", "hebrew", "urdu"],
+    "General",
+  ),
   // Debrid services
   e(
     "debrid-services",
