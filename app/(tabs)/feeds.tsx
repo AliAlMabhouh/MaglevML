@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, Text as NativeText, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useMaglevEngine } from '../../context/EngineContext';
 import { useSettings } from '../../context/SettingsContext';
