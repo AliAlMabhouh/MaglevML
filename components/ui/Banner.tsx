@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, TextLayoutEvent, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, alpha, radius, spacing, touch, type } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { Button } from './Button';
@@ -57,6 +59,10 @@ const ICONS: Record<BannerTone, PixelIconName> = {
 
 export function Banner({ tone = 'info', title, body, actionLabel, onAction, onDismiss, extraAction, actionBeside, floating, compact, testID }: BannerProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  title = translateText(language, title);
+  body = body ? translateText(language, body) : body;
+  actionLabel = actionLabel ? translateText(language, actionLabel) : actionLabel;
   const { fontScale } = useWindowDimensions();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const tint = { info: colors.download, warning: colors.warning, danger: colors.danger, success: colors.success, neutral: colors.textMuted }[tone];
