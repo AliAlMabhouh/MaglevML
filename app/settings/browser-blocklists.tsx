@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { useWebViewAvailable, type FilterListState, type FilterUpdateResult } from 'maglev-engine';
 import { useTheme } from '../../context/ThemeContext';
