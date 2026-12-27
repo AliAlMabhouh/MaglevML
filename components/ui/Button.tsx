@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { translateText } from '../../utils/i18n';
 import { ThemeColors, motion, radius, spacing, type, touch } from '../../constants/theme';
 import { PixelIcon, PixelIconName } from '../PixelIcon';
 import { PressableScale } from './PressableScale';
@@ -80,10 +82,13 @@ export function Button({
   buttonRef,
 }: ButtonProps) {
   const { colors } = useTheme();
+  const { language } = useLanguage();
+  const localizedLabel = translateText(language, label);
+  const localizedAccessibilityLabel = accessibilityLabel ? translateText(language, accessibilityLabel) : localizedLabel;
   const { fontScale } = useWindowDimensions();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const inactive = disabled || loading;
-  useDebugButton(label, inactive ? undefined : onPress);
+  useDebugButton(localizedLabel, inactive ? undefined : onPress);
 
   const fg =
     variant === 'primary' || variant === 'dangerFilled'
@@ -101,7 +106,7 @@ export function Button({
       testID={testID}
       pressableRef={buttonRef}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityLabel={localizedAccessibilityLabel}
       accessibilityState={{ disabled: inactive, busy: loading }}
       style={(pressed) => [
         styles.base,
@@ -120,7 +125,7 @@ export function Button({
         // onTextLayout can report one line on the first pass; the measured height is the second witness (two lines are at least 2.4 x the font size).
         onLayout={compact && onLabelWrap ? (e) => e.nativeEvent.layout.height > type.size.lg * fontScale * 1.9 && onLabelWrap() : undefined}
       >
-        {label}
+        {localizedLabel}
       </Text>
     </PressableScale>
   );
