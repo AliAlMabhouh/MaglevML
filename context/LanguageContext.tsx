@@ -45,7 +45,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     saveLanguagePreference(value);
     setPreference(value);
     I18nManager.allowRTL(true);
-    if (I18nManager.isRTL !== nextRTL) setRestartRequired(true);
+    setRestartRequired(I18nManager.isRTL !== nextRTL);
     I18nManager.forceRTL(nextRTL);
   }, []);
 
