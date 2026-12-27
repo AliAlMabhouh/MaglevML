@@ -1572,6 +1572,23 @@ const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
   'refresh': 'refresh', 'loading': 'loading', 'no results': 'noResults',
   'yes': 'yes', 'no': 'no', 'confirm': 'confirm', 'download': 'download', 'play': 'play',
 
+
+  'open folder': 'open', 'open file': 'open', 'open which file?': 'open',
+  'share which file?': 'share', 'share': 'share', 'details': 'about',
+  'change link…': 'edit', 'change link...': 'edit', 'pick a folder': 'open',
+  'pick a folder again': 'retry', 'move to…': 'move', 'move to...': 'move',
+  'delete': 'delete', 'remove': 'remove', 'copy link': 'copy',
+  'copy magnet link': 'copy', 'retry': 'retry', 'try again': 'retry',
+  'pause': 'pause', 'resume': 'resume', 'stop': 'stop', 'play': 'play',
+  'files': 'files', 'file': 'file', 'name': 'name', 'size': 'size',
+  'date': 'date', 'progress': 'progress', 'speed': 'speed', 'status': 'status',
+  'active': 'active', 'finished': 'finished', 'completed': 'completed',
+  'failed': 'failed', 'paused': 'paused', 'queue': 'queue',
+  'sort by name': 'name', 'sort by size': 'size', 'sort by date': 'date',
+  'all files': 'all', 'select all': 'all', 'clear selection': 'clear',
+  'cancel': 'cancel', 'save': 'save', 'close': 'close', 'done': 'done',
+  'continue': 'continue', 'next': 'next', 'back': 'back',
+
 };
 
 export function translateText(code: LanguageCode, value: string): string {
