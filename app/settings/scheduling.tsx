@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../../components/LocalizedText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AppState, StyleSheet, Text, View } from 'react-native';
+import { AppState, StyleSheet, View } from 'react-native';
 import { Stack, useIsFocused } from 'expo-router';
 import { maglevEngine } from 'maglev-engine';
 import type { ScheduleRule, ScheduleStatus } from 'maglev-engine';
