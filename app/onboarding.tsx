@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../components/LocalizedText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { BackHandler, Platform, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { maglevEngine } from 'maglev-engine';
 import { Banner, Button, ListRow, Screen } from '../components/ui';
 import { PixelIcon, PixelIconName } from '../components/PixelIcon';
