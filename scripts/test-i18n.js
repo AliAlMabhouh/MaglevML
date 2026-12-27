@@ -35,10 +35,16 @@ for (const file of [
   'components/feeds/RuleEditorSheet.tsx', 'components/search/CloudflareSolverSheet.tsx',
   'components/assistant/CapabilitiesSheet.tsx', 'components/assistant/JargonSheet.tsx',
   'components/assistant/Questionnaire.tsx', 'components/browser/ConnectionTestPanel.tsx',
+  'components/settings/NotificationPreview.tsx',
 ]) {
   if (!read(file).includes('translateText')) throw new Error('Shared UI is not localized: ' + file);
 }
 for (const file of ['app/(tabs)/search.tsx', 'app/(tabs)/feeds.tsx', 'app/(tabs)/index.tsx']) {
   if (!read(file).includes('LocalizedText as Text')) throw new Error('Localized text wrapper is missing: ' + file);
 }
+const featureKeys = ['notificationDownloadsTitle', 'notificationSummaryTitle', 'notificationSummaryBody', 'notificationEachTitle', 'notificationEachBody', 'notificationBigTitle', 'notificationBigBody', 'notificationFinishedAlerts', 'notificationFinishedAlertsBody', 'notificationLiveProgress', 'notificationLiveProgressBody', 'notificationPreviewLabel', 'notificationPauseAll', 'notificationStopMaglev', 'connectionRunning', 'connectionCopy', 'connectionAgain', 'connectionBack', 'connectionCopied', 'connectionCopyFailed', 'connectionFailurePrefix'];
+for (const key of featureKeys) {
+  if (!i18n.includes(key)) throw new Error('Missing feature translation key: ' + key);
+}
+if (!read('components/settings/NotificationPreview.tsx').includes('LocalizedText as Text')) throw new Error('Notification preview is not localized');
 console.log('i18n contract passed: 20 languages, RTL metadata, persistence, and shared UI localization');
