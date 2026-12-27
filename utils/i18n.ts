@@ -1044,7 +1044,7 @@ const COMMON_LABEL_KEYS: Record<string, TranslationKey> = {
   'fix': 'retry', 'dismiss': 'close', 'add anyway': 'add', 'clear finished': 'clear',
   'auto-download rules': 'autoDownload', 'stop searching': 'stop', 'filter': 'search',
   'filter by name': 'search', 'search torrents': 'search', 'open the browser': 'browser',
-  'exit selection': 'close', 'mark all seen': 'markAllSeen',
+  'exit selection': 'close',
   'back': 'back', 'go back': 'back', 'clear': 'clear', 'cancel': 'cancel',
   'retry': 'retry', 'try again': 'retry', 'remove': 'remove', 'add': 'add',
   'save': 'save', 'delete': 'delete', 'close': 'close', 'done': 'done',
